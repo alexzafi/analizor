@@ -12,7 +12,6 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Analizor crypto explicat</title>
-<script>try{if(localStorage.getItem('analizor-crypto-v1-lock'))document.documentElement.classList.add('locking')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -215,84 +214,6 @@ line.cu,rect.cu{stroke:var(--up);fill:var(--up)}line.cd,rect.cd{stroke:var(--dn)
 .comp .bar::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:14px;background:var(--mute)}
 @media(max-width:600px){table{font-size:14px}.brow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1.15fr) 38px;gap:8px;font-size:15px}.kv b{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:left .6s ease}}
-/* navigarea: pe ecran lat, file sus; pe telefon, bara de jos cu „Mai mult” */
-.tabs{align-items:center}.tabs .tablist{display:flex;gap:6px;flex-wrap:wrap}
-.tabs svg{display:none}.tabs .navmore{display:none}
-.tabs button{display:inline-flex;align-items:center;gap:6px}
-@media(max-width:760px){
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;display:flex;flex-wrap:nowrap;gap:0;background:var(--hero);border-top:1px solid rgba(255,255,255,.16);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right));box-shadow:0 -4px 18px rgba(0,0,0,.18)}
-  .tabs .tablist{display:contents}
-  .tabs button,.tabs .navmore{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:var(--hmute);font:600 11.5px/1.1 Inter,sans-serif}
-  .tabs svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .tabs button[aria-selected=true],.tabs .navmore.on{background:rgba(230,245,200,.14);color:var(--lime);border:0}
-  .tabs .nav2{display:none}
-  .tabs .navmore circle{fill:currentColor;stroke:none}
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-}
-/* foile care urcă de jos (modificare de valoare, „Mai mult”) */
-.sheetbg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheetbg[hidden]{display:none}
-.sheet{background:var(--bg);color:var(--ink);width:min(560px,100%);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-@media(min-width:761px){.sheetbg{align-items:center;padding:16px}.sheet{border-radius:18px}}
-.sheethd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.xbtn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer}
-.sheet .btn.ghost{color:var(--ink)}
-.fld1{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;margin:8px 0}
-.menu{display:grid;gap:8px;margin:6px 0 14px}
-.menu button{appearance:none;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:52px;padding:8px 14px;font:600 16px Inter,sans-serif;cursor:pointer}
-.menu button small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
-/* valori automate pe care le poți schimba de mână */
-.ovf{appearance:none;background:none;border:0;border-bottom:1.5px dashed var(--mute);padding:0 0 1px;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit;white-space:nowrap;border-radius:0}
-.ovf .ovp{font-size:.78em;margin-left:4px;opacity:.6}
-.ovf.man{color:var(--warn);border-bottom:1.5px solid var(--warn)}
-.ovm{display:block;font-size:12.5px;color:var(--warn);font-weight:500;white-space:normal;margin-top:2px}
-.ovw{display:block;font-size:12.5px;color:var(--dn);font-weight:600;white-space:normal;margin-top:2px}
-.ovr{appearance:none;border:1px solid currentColor;background:none;color:inherit;border-radius:8px;min-width:36px;min-height:32px;font:600 15px Inter,sans-serif;cursor:pointer;margin-left:4px;vertical-align:middle}
-.kv .ovf{font:inherit}
-.kv b span{display:inline;font-size:inherit;color:inherit}.kv b span.small{font-size:13px;font-weight:500;color:var(--mute)}
-.kv b .ovm,.kv b .ovw{display:block;font-size:12.5px;white-space:normal}.kv b .ovm{color:var(--warn)}.kv b .ovw{color:var(--dn)}
-.ovm .nw,.nw{white-space:nowrap}.ovm .ovr{margin:0 4px 0 0;min-height:28px;min-width:32px}
-table.orders .ovf{font-weight:700}
-@media(max-width:760px){body:not([data-view=plan]) .hero .lede{display:none}}
-ul.ovlist{list-style:none;margin:8px 0;padding:0}ul.ovlist li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-ul.ovlist li span{display:block;color:var(--mute)}ul.ovlist .ovr{color:var(--warn);min-width:44px;min-height:44px}
-/* modul simplu: ascunde calculele din spate */
-body.simple .xp{display:none!important}
-.simple-only{display:none}body.simple .simple-only{display:block}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 10px}
-.seg button{appearance:none;border:0;background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.linkbtn{appearance:none;border:0;background:none;padding:0;color:var(--up);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
-/* Setări */
-.setgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
-@media(max-width:860px){.setgrid{grid-template-columns:minmax(0,1fr)}}
-.pinin{max-width:200px;letter-spacing:.5em;font-size:22px;-webkit-text-security:disc;text-security:disc}
-.reckey{font:700 clamp(22px,6vw,30px)/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:14px;margin:10px 0;text-align:center;overflow-wrap:anywhere;user-select:all}
-.okmsg{color:var(--up);font-weight:600}
-.btn.danger{background:var(--dn);color:#fff}
-.filebtn{display:inline-flex;align-items:center;position:relative}
-.sr,.filebtn input{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.srcs{list-style:none;margin:6px 0;padding:0}.srcs li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.srcs .v{color:var(--mute);font-size:14px}
-.confirm{border:1px solid var(--dn);background:var(--dnbg);border-radius:12px;padding:12px;margin-top:10px}
-/* ecranul de blocare */
-html.locking body>*:not(#lockScr){visibility:hidden}
-.lockscr{position:fixed;inset:0;z-index:100;background:var(--hero);color:var(--hink);display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;visibility:visible}
-.lockscr[hidden]{display:none}
-.lkbox{width:min(360px,100%);text-align:center}
-.lkbox p{color:var(--hmute)}.lkbox .lkapp{font:700 15px "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
-.lkbox h2{font-size:22px;margin:0 0 18px}
-.dots{display:flex;justify-content:center;gap:16px;margin:0 0 12px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--lime)}.dots i.on{background:var(--lime)}
-.dots.shake{animation:shake .35s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){.dots.shake{animation:none}}
-.lkmsg{min-height:22px;font-size:15px}.lkmsg.err{color:#ffc2b5;font-weight:600}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px auto 14px;max-width:290px}
-.pad button{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--hink);border-radius:50%;aspect-ratio:1;font:600 26px Inter,sans-serif;cursor:pointer;min-height:64px}
-.pad button:active{background:rgba(230,245,200,.25)}.pad button:disabled{opacity:.35}
-.lklink{appearance:none;border:0;background:none;color:var(--lime);text-decoration:underline;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
-.lkin input{background:rgba(0,0,0,.2);color:var(--hink);border:1px solid rgba(255,255,255,.3);text-align:center;font:600 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
-.lockscr .btns{justify-content:center}.lockscr .btn.ghost{color:var(--hink)}.lkwipe{margin-top:22px}
 </style>
 </head>
 <body>
@@ -300,15 +221,11 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   <div class="wrap">
     <h1>Analizor crypto, explicat pas cu pas</h1>
     <p class="lede">Spui ce plan ai: câți bani, cât timp ții moneda, la ce preț crezi că ajunge. Alegi moneda, iar programul îți spune ce e cel mai bine de făcut acum, cu datele live de la Binance — și de ce, pentru fiecare cifră.</p>
-    <nav class="tabs" id="nav" aria-label="Secțiuni">
-      <div class="tablist" role="tablist" aria-label="Secțiuni">
-        <button role="tab" id="t-plan" data-v="plan" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5z" fill="none"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Plan</span></button>
-        <button role="tab" id="t-analiza" data-v="analiza" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3 3 5-6"/></svg><span>Analiză</span></button>
-        <button role="tab" id="t-risc" data-v="risc" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg><span>Risc</span></button>
-        <button role="tab" id="t-invata" data-v="invata" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg><span>Învață</span></button>
-        <button role="tab" id="t-setari" data-v="setari" class="nav2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Setări</span></button>
-      </div>
-      <button type="button" id="t-more" class="navmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mai mult</span></button>
+    <nav class="tabs" role="tablist" aria-label="Secțiuni">
+      <button role="tab" id="t-plan" data-v="plan" aria-selected="false">Plan</button>
+      <button role="tab" id="t-analiza" data-v="analiza" aria-selected="true">Analiză</button>
+      <button role="tab" id="t-risc" data-v="risc" aria-selected="false">Risc</button>
+      <button role="tab" id="t-invata" data-v="invata" aria-selected="false">Învață</button>
     </nav>
     <div id="updBar" hidden></div>
     <div id="heroAnaliza">
@@ -316,7 +233,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
         <div class="row">
           <label class="fld"><span>Moneda</span><input id="coin" autocomplete="off" autocapitalize="characters" spellcheck="false" value="PYTH"></label>
           <label class="fld"><span>Cotată în</span><select id="quote"><option value="AUTO">Automat</option><option>USDT</option><option>USDC</option><option>FDUSD</option><option>EUR</option><option>BTC</option></select></label>
-          <label class="fld" style="flex-basis:200px"><span>Stilul tău</span><select id="style"><option value="swing">Swing: intrare pe 4 ore, filtru pe 1 zi</option><option value="long">Termen lung: intrare pe 1 zi, filtru pe 1 săpt.</option><option value="short">Termen scurt: intrare pe 1 oră, filtru pe 4 ore</option></select></label>
+          <label class="fld" style="flex-basis:200px"><span>Stilul tău</span><select id="style"><option value="swing">Swing: intrare 4h, filtru 1 zi</option><option value="long">Termen lung: intrare 1 zi, filtru 1 săpt.</option><option value="short">Termen scurt: intrare 1h, filtru 4h</option></select></label>
         </div>
         <div class="modes" id="modes" role="group" aria-label="Cum aduci datele"></div>
         <div id="panels"></div>
@@ -335,9 +252,6 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   </section>
   <section class="view" id="v-risc" aria-labelledby="t-risc" hidden>
     <div class="band"><div class="wrap" id="risk"></div></div>
-  </section>
-  <section class="view" id="v-setari" aria-labelledby="t-setari" hidden>
-    <div class="band"><div class="wrap" id="setari"></div></div>
   </section>
   <section class="view" id="v-invata" aria-labelledby="t-invata" hidden>
     <div class="band"><div class="wrap lessons" id="lessons">
@@ -695,10 +609,9 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   </section>
 </main>
 <footer class="band"><div class="wrap">
-  <p class="small">Versiunea programului: 27.11.2026, 23:51</p>
+  <p class="small">Versiunea programului: 27.11.2026, 19:31</p>
   <p>Programul aplică reguli fixe pe date; nu poate ști ce urmează și nu e sfat financiar. Decizia și riscul sunt ale tale. Nu folosi bani de care ai nevoie și evită levierul până nu ai un istoric de tranzacții profitabile.</p>
 </div></footer>
-<div id="moreSheet" class="sheetbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="moreT"><div class="sheethd"><h3 id="moreT">Mai mult</h3><button type="button" class="xbtn" id="moreClose" aria-label="Închide">✕</button></div><div id="moreBody"></div></div></div>
 <script>
 {
 /* core.js — numere, parsare date Binance, indicatori. Fără DOM. */
@@ -768,7 +681,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function fmtPct(x, d = 2) { // fără „−0%” când valoarea se rotunjește la zero
     if (!fin(x)) return '—';
     const r = +x.toFixed(d);
-    return r === 0 ? nf(d).format(0) + '%' : (r > 0 ? '+' : '−') + nf(d).format(Math.abs(r)) + '%'; // semnul minus tipografic, ca în restul textelor
+    return r === 0 ? nf(d).format(0) + '%' : (r > 0 ? '+' : '') + nf(d).format(r) + '%';
   }
   function fmtCompact(x, d = 2) {
     if (!fin(x)) return '—';
@@ -958,19 +871,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const s = fmtNum(n, d || 0), i = Math.round(Math.abs(n)), k = i % 100;
     return s + (!(d > 0) && i >= 20 && (k === 0 || k >= 20) ? ' de ' : ' ') + noun;
   }
-  /* starea surselor de date (pentru „Setări”): când a răspuns ultima dată fiecare și ce eroare a dat */
-  const HEALTH = {};
-  const health = {
-    mark(id, ok, info) {
-      const h = HEALTH[id] || (HEALTH[id] = { id, okAt: 0, failAt: 0, err: '', n: 0 });
-      h.n++;
-      if (ok) { h.okAt = Date.now(); h.err = ''; } else { h.failAt = Date.now(); h.err = String(info || 'nu răspunde').slice(0, 140); }
-    },
-    get: (id) => HEALTH[id] || null,
-    all: () => Object.keys(HEALTH).map((k) => HEALTH[k])
-  };
   Object.assign(CE, {
-    health, fin, clamp, nDe, parseNum, setDecimal, getDecimal: () => DEC, fmtNum, fmtPrice, fmtPct, fmtCompact, fmtUsd, priceDecimals, fmtDate,
+    fin, clamp, nDe, parseNum, setDecimal, getDecimal: () => DEC, fmtNum, fmtPrice, fmtPct, fmtCompact, fmtUsd, priceDecimals, fmtDate,
     TF_MS, TF_NAME, tfMs, parseKlinesText, rowsToCandles, detectInterval,
     sma, ema, rma, rsi, macd, boll, atr, dmi, pivots, countConfirmed, trueRange
   });
@@ -1177,8 +1079,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const score = sw >= 40 ? (sc / sw) * 100 : null;
     let label, cls;
     if (score === null) { label = 'Date insuficiente'; cls = 'na'; }
-    // trend fără forță (ADX mic): eticheta spune și direcția, ca să nu contrazică scorul
-    else if (fin(s.adx) && s.adx < 18 && Math.abs(score) < 45) { label = score <= -20 ? 'În jos, dar slab' : score >= 20 ? 'În sus, dar slab' : 'Lateral (trend slab)'; cls = 'flat'; }
+    else if (fin(s.adx) && s.adx < 18 && Math.abs(score) < 45) { label = 'Lateral (trend slab)'; cls = 'flat'; }
     else if (score >= 50) { label = 'Ascendent puternic'; cls = 'up2'; }
     else if (score >= 20) { label = 'Ascendent'; cls = 'up'; }
     else if (score > -20) { label = 'Lateral / nedecis'; cls = 'flat'; }
@@ -1939,12 +1840,12 @@ html.locking body>*:not(#lockScr){visibility:hidden}
         const longTf = ['3d', '1w', '1M'].includes(tf), cnt = T.n === 1 ? 'o lumânare' : CE.nDe(T.n, 'lumânări');
         if (T.n < 100 && (longTf || inp.auto)) {
           const none = !per[tf] || per[tf].trend.score === null;
-          w.push('Pe graficul de ' + tfName(tf) + ' există doar ' + cnt + (tf === '1M' ? ' (luni de la listare)' : '') + ': atât istoric are perechea. MA(99) nu se poate calcula, așa că ' + (none ? 'pe ' + tfName(tf) + ' nu am destule date pentru un verdict.' : 'trendul pe ' + tfName(tf) + ' se bazează pe mai puține indicii și e mai puțin sigur.'));
+          w.push('Pe ' + tf + ' există doar ' + cnt + (tf === '1M' ? ' (luni de la listare)' : '') + ': atât istoric are perechea. MA(99) nu se poate calcula, așa că ' + (none ? 'pe ' + tfName(tf) + ' nu am destule date pentru un verdict.' : 'trendul pe ' + tfName(tf) + ' se bazează pe mai puține indicii și e mai puțin sigur.'));
         } else if (T.n < 120 && !longTf && !inp.auto) w.push('Doar ' + cnt + ' pe ' + tf + ': MA(99) și structura sunt mai puțin sigure. Copiază cu limit=500 sau 1000.');
         const age = now - T.capturedAt;
         if (age > Math.max(2 * tfMs(tf), 2 * 36e5)) w.push('Datele pentru ' + tf + ' au fost luate acum ' + fmtAge(age) + '. Ia-le din nou pentru o analiză la zi.');
         const last = T.lastClosed >= 0 ? T.T[T.lastClosed] : null;
-        if (last && T.capturedAt - last > 3 * tfMs(tf)) w.push('Ultima lumânare închisă pe ' + tfName(tf) + ' e din ' + fmtDate(last) + ' — datele par incomplete sau perechea nu se mai tranzacționează.');
+        if (last && T.capturedAt - last > 3 * tfMs(tf)) w.push('Ultima lumânare ' + tf + ' închisă e din ' + fmtDate(last) + ' — datele par incomplete sau perechea nu se mai tranzacționează.');
       }
       const d = inp.tfs['1d'];
       if (d && fin(d.atr[d.lastClosed])) { const ap = d.atr[d.lastClosed] / d.c[d.lastClosed] * 100; if (ap >= 8) w.push('Volatilitate foarte mare: mișcarea medie zilnică (ATR) e ' + fmtNum(ap, 1) + '% din preț. Folosește poziții mai mici decât de obicei.'); }
@@ -2184,25 +2085,6 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const fallback = !!ts && same.length < MIN_N, xs = (ts && !fallback ? same : all).sort((a, b) => a - b);
     return { xs, n: xs.length, h, down: ts ? down : null, fallback };
   }
-  /* Pe perioade lungi, istoricul are prea puține perioade independente (de exemplu 2–3 ani pentru 52 de săptămâni),
-     iar o numărătoare directă ar da „100%” doar pentru că moneda a scăzut tot timpul. Atunci căderile vin din
-     simularea din target.js (aceleași drumuri ca la „Ținta ta”: mișcările reale ale monedei, piață corectă), tot în ATR. */
-  const MIN_INDEP = 30;
-  function simDist(D, h, P) {
-    const T = CE.TGT, lc = D.lastClosed, A = D.atr[lc];
-    if (!T || !T.movesFor || !fin(A) || A <= 0 || !(P > 0)) return null;
-    const M = T.movesFor(D);
-    if (!M || M.n < 120) return null; // sub 4 luni de istoric nu inventez șanse
-    const Sm = T.simFor(D, M, h, 'fair');
-    const xs = Array.from(Sm.minX, (x) => (P - P * Math.exp(x)) / A).sort((a, b) => a - b);
-    return { xs, n: xs.length, h, down: null, fallback: false, sim: true, paths: Sm.P, years: M.n / 365, indep: Math.floor((lc + 1) / h) };
-  }
-  /* distribuția potrivită: din istoric când are destule perioade independente, altfel din simulare */
-  function bestDist(D, h, down, P) {
-    const indep = Math.floor((D.lastClosed + 1) / h);
-    if (indep >= MIN_INDEP) { const S = dropDist(D, h, down); S.indep = indep; return S; }
-    return simDist(D, h, P) || Object.assign(dropDist(D, h, down), { indep });
-  }
   /* fracția de perioade în care prețul a coborât cel puțin k × ATR */
   function pAt(S, k) {
     const xs = S && S.xs, n = xs ? xs.length : 0;
@@ -2247,13 +2129,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     ks[0] = Math.max(ks[0], kMin);
     for (let i = 1; i < N; i++) ks[i] = Math.max(ks[i], ks[i - 1] + gap);
     if (ks[N - 1] > kMax) {
-      // limita de adâncime e atinsă: ordinele se întind egal între primul și limită, nu se îngrămădesc lângă ea
-      const step = N > 1 ? (kMax - ks[0]) / (N - 1) : 0;
-      if (N > 1 && step >= gap) for (let i = 1; i < N; i++) ks[i] = ks[0] + step * i;
-      else {
-        for (let i = N - 1; i >= 0; i--) ks[i] = Math.min(ks[i], kMax - (N - 1 - i) * gap);
-        if (ks[0] < kMin) for (let i = 0; i < N; i++) ks[i] = kMin + (kMax - kMin) * (N === 1 ? 0 : i / (N - 1));
-      }
+      for (let i = N - 1; i >= 0; i--) ks[i] = Math.min(ks[i], kMax - (N - 1 - i) * gap);
+      if (ks[0] < kMin) for (let i = 0; i < N; i++) ks[i] = kMin + (kMax - kMin) * (N === 1 ? 0 : i / (N - 1));
     }
     return { ks, kMin, kMax, gap, useD };
   }
@@ -2315,7 +2192,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (!fin(A) || A <= 0 || !fin(P) || P <= 0) return null;
     const fp = (x) => fmtPrice(x, P), sups = (o.levels && o.levels.supports) || [];
     const depth = DEPTH[o.depth] ? o.depth : 'echilibrat', prof = DEPTH[depth], N = clamp(Math.round(fin(o.n) ? o.n : 5), 1, 8), h = clamp(Math.round(fin(o.h) ? o.h : 10), 2, 30);
-    const S = o.dist || bestDist(D, h, fin(o.sD) ? o.sD <= -20 : null, P);
+    const S = o.dist || dropDist(D, h, fin(o.sD) ? o.sD <= -20 : null);
     const G = gridKs(S, N, prof, 'scurt', P, A);
     const all = snapOrders(G.ks.map((k) => P - k * A), levelCands(o, P, A), P, A, G, 0.5);
     const minOrder = fin(o.minOrder) && o.minOrder > 0 ? o.minOrder : 0, ratio = SLOPE[o.phase] || 1.75;
@@ -2331,18 +2208,14 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     }
     if (!res) res = Object.assign(build(spread(all, 1), [1]), { equal: false, tooSmall: true });
     return Object.assign(res, { nWant: N, fewer: res.orders.length < N, minOrder, needFor: minOrder ? N * minOrder * 1.02 : 0, depth, depthName: prof.name, pRange: prof.p,
-      kMax: G.kMax, dist: { n: S ? S.n : 0, h, down: S ? S.down : null, fallback: S ? !!S.fallback : false, useD: G.useD, sim: !!(S && S.sim), indep: S ? S.indep : null, years: S && S.years, xs: S ? S.xs : null }, validDays: h, timeStopDays: Math.max(h, Math.round(fin(o.timeStop) ? o.timeStop : 20)) });
-    /* o.ov = valorile scrise de tine: px[i] (prețul ordinului i), stop, tp1, tp2; restul se recalculează în jurul lor */
-    function build(sub0, w) {
-      const ov = o.ov || null;
-      const sub = ov && ov.px ? sub0.map((q, i) => (fin(ov.px[i]) && ov.px[i] > 0 ? Object.assign({}, q, { px: ov.px[i], why: 'prețul scris de tine', snapped: false, man: true }) : q)) : sub0;
-      const deep = sub.reduce((a, q) => (q.px < a.px ? q : a), sub[0]);
+      kMax: G.kMax, dist: { n: S ? S.n : 0, h, down: S ? S.down : null, fallback: S ? !!S.fallback : false, useD: G.useD }, validDays: h, timeStopDays: Math.max(h, Math.round(fin(o.timeStop) ? o.timeStop : 20)) });
+    function build(sub, w) {
+      const deep = sub[sub.length - 1];
       let stop = deep.px - A, stopWhy = '1 × ATR sub cel mai jos ordin';
       const under = sups.find((s) => s.cls !== 'slab' && s.level < deep.px && s.level > deep.px - 1.5 * A);
       if (under && under.level - 0.25 * A < stop) { stop = under.level - 0.25 * A; stopWhy = 'sub suportul ' + under.cls + ' de la ' + fp(under.level); }
       if (stop <= deep.px * 0.3) { stop = deep.px * 0.7; stopWhy = '30% sub cel mai jos ordin'; }
-      if (ov && fin(ov.stop) && ov.stop > 0) { stop = ov.stop; stopWhy = 'scris de tine'; }
-      const lossPer = sub.reduce((s, q, i) => s + w[i] * (Math.max(0, q.px - stop) / q.px + 2 * fee), 0); // pierderea la 1 USDC, dacă se execută tot și se atinge stopul
+      const lossPer = sub.reduce((s, q, i) => s + w[i] * ((q.px - stop) / q.px + 2 * fee), 0); // pierderea la 1 USDC, dacă se execută tot și se atinge stopul
       const riskMul = (PHASES[o.phase] || PHASES.falling).risk;
       const budget = fin(o.capital) && o.capital > 0 && fin(o.riskPct) && o.riskPct > 0 ? o.capital * o.riskPct / 100 * riskMul : null;
       const maxAmt = budget !== null ? budget / lossPer : null;
@@ -2350,21 +2223,19 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       const amount = want !== null ? (maxAmt !== null ? Math.min(want, maxAmt) : want) : maxAmt;
       const orders = sub.map((q, i) => {
         const k = (P - q.px) / A;
-        return { px: q.px, w: w[i], amt: amount !== null ? amount * w[i] : null, qty: amount !== null ? amount * w[i] / q.px : null, dist: 1 - q.px / P, k, why: q.why, snapped: q.snapped, man: !!q.man, p: G.useD ? pAt(S, k) : null };
+        return { px: q.px, w: w[i], amt: amount !== null ? amount * w[i] : null, qty: amount !== null ? amount * w[i] / q.px : null, dist: 1 - q.px / P, k, why: q.why, snapped: q.snapped, p: G.useD ? pAt(S, k) : null };
       });
       const avg = 1 / sub.reduce((s, q, i) => s + w[i] / q.px, 0); // prețul mediu dacă se execută toate
       const risk = avg - stop, ma25 = D.ma25[lc], ma99 = D.ma99[lc];
       let tp1 = avg + 1.5 * risk, tp1Why = '1,5 × riscul peste prețul mediu';
       if (fin(ma25) && ma25 > avg + 0.75 * risk) { tp1 = ma25; tp1Why = 'MA(25) pe 1 zi: după căderi, prețul revine des spre medie'; }
-      if (ov && fin(ov.tp1) && ov.tp1 > 0) { tp1 = ov.tp1; tp1Why = 'scrisă de tine'; }
       const cand = [];
       if (fin(ma99) && ma99 > tp1 * 1.02) cand.push({ p: ma99, why: 'MA(99) pe 1 zi' });
       const res2 = ((o.levels && o.levels.resistances) || []).find((r) => r.cls !== 'slab' && r.level > tp1 * 1.02);
       if (res2) cand.push({ p: res2.level, why: 'rezistența ' + (res2.cls === 'puternic' ? 'puternică' : res2.cls === 'mediu' ? 'medie' : res2.cls) + ' de la ' + fp(res2.level) });
       cand.sort((a, b) => a.p - b.p);
-      let tp2 = cand.length ? cand[0].p : avg + 3 * risk, tp2Why = cand.length ? cand[0].why : '3 × riscul peste prețul mediu';
-      if (ov && fin(ov.tp2) && ov.tp2 > 0) { tp2 = ov.tp2; tp2Why = 'scrisă de tine'; }
-      return { orders, stop, stopWhy, avg, risk, tp1, tp1Why, tp2, tp2Why, rr1: risk > 0 ? (tp1 - avg) / risk : null, rr2: risk > 0 ? (tp2 - avg) / risk : null, amount, want, maxAmt, budget, riskMul,
+      const tp2 = cand.length ? cand[0].p : avg + 3 * risk, tp2Why = cand.length ? cand[0].why : '3 × riscul peste prețul mediu';
+      return { orders, stop, stopWhy, avg, risk, tp1, tp1Why, tp2, tp2Why, rr1: (tp1 - avg) / risk, rr2: (tp2 - avg) / risk, amount, want, maxAmt, budget, riskMul,
         lossPer, lossAll: amount !== null ? amount * lossPer : null, A, P, scen: scenarios(orders, P), expFill: expFill(orders) };
     }
   }
@@ -2404,7 +2275,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     let S = null, G = null, equal = false;
     if (r > 0 && fin(A) && A > 0) {
       // rezerva: aceleași reguli ca ordinele pe termen scurt, dar pe toată durata planului (cât de jos a ajuns prețul în atâtea săptămâni)
-      S = o.dist || bestDist(D, h, fin(o.sD) ? o.sD <= -20 : null, P);
+      S = o.dist || dropDist(D, h, fin(o.sD) ? o.sD <= -20 : null);
       G = gridKs(S, N, prof, 'lung', P, A);
       const all = snapOrders(G.ks.map((k) => P - k * A), levelCands(o, P, A), P, A, G, 1);
       const ratio = SLOPE[o.phase] || 1.75, resAmt = amount !== null ? amount * r : null;
@@ -2415,22 +2286,19 @@ html.locking body>*:not(#lockScr){visibility:hidden}
           if (!minOrder || resAmt === null || resAmt * Math.min(...w) >= minOrder * 1.02) { pick = { sub: spread(all, m), w }; equal = eq; break; }
         }
       }
-      const ovp = o.ov && o.ov.px ? o.ov.px : null; // prețurile scrise de tine pentru ordinele rezervei
-      if (pick) pick.sub.forEach((q0, i) => {
-        const q = ovp && fin(ovp[i]) && ovp[i] > 0 ? Object.assign({}, q0, { px: ovp[i], why: 'prețul scris de tine', snapped: false, man: true }) : q0;
+      if (pick) pick.sub.forEach((q, i) => {
         const k = (P - q.px) / A, amt = resAmt !== null ? resAmt * pick.w[i] : null;
-        reserve.push({ px: q.px, why: q.why, snapped: q.snapped, man: !!q.man, w: pick.w[i], amt, qty: amt !== null ? amt / q.px : null, dist: 1 - q.px / P, k, p: G.useD ? pAt(S, k) : null });
+        reserve.push({ px: q.px, why: q.why, snapped: q.snapped, w: pick.w[i], amt, qty: amt !== null ? amt / q.px : null, dist: 1 - q.px / P, k, p: G.useD ? pAt(S, k) : null });
       });
     }
     const now = fin(o.now) ? o.now : Date.now();
     const sched = Array.from({ length: weeks }, (_, i) => ({ t: now + i * 7 * 864e5, base }));
     const rs = reserve.length ? scenarios(reserve, P) : [];
-    const thisWeekAuto = base !== null ? base * f : null, thisWeek = o.ov && fin(o.ov.week) && o.ov.week >= 0 ? o.ov.week : thisWeekAuto;
-    return { weeks, r, amount, base, f, pf, ff, d, ma, maName, thisWeek, thisWeekAuto, reserve, Aw, sched, minOrder,
+    return { weeks, r, amount, base, f, pf, ff, d, ma, maName, thisWeek: base !== null ? base * f : null, reserve, Aw, sched, minOrder,
       nWant: N, depth, depthName: prof.name, pRange: prof.p, equal, rFewer: reserve.length > 0 && reserve.length < N, rNeedFor: minOrder ? N * minOrder * 1.02 : 0,
       rAvgAll: rs.length ? rs[rs.length - 1].avg : null, rExpFill: expFill(reserve), rKMax: G ? G.kMax : null,
-      rDist: S ? { n: S.n, h, down: S.down, fallback: !!S.fallback, useD: G.useD, sim: !!S.sim, indep: S.indep, years: S.years, xs: S.xs, A } : null,
-      reserveTooSmall: r > 0 && amount !== null && !reserve.length, weekTooSmall: !!(minOrder && thisWeek !== null && thisWeek > 0 && thisWeek < minOrder) };
+      rDist: S ? { n: S.n, h, down: S.down, fallback: !!S.fallback, useD: G.useD } : null,
+      reserveTooSmall: r > 0 && amount !== null && !reserve.length, weekTooSmall: !!(minOrder && base !== null && base * f < minOrder) };
   }
 
   /* ---------- test pe istoric: termen scurt ----------
@@ -2538,7 +2406,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       holdDays: med(use.map((x) => x.holdDays)), rows: use, allRows: all };
   }
 
-  CE.ACC = { PHASES, DEPTH, SLOPE, MIN_INDEP, phase, touchProb, dropDist, simDist, bestDist, pAt, kAt, gridKs, weights, ladder, dcaPlan, priceFactor, fngFactor, ladderBacktest, dcaBacktest };
+  CE.ACC = { PHASES, DEPTH, SLOPE, phase, touchProb, dropDist, pAt, kAt, gridKs, weights, ladder, dcaPlan, priceFactor, fngFactor, ladderBacktest, dcaBacktest };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* target.js — ținta ta: ce șanse are prețul să ajungă la un anumit nivel în timpul în care ții moneda.
@@ -2716,7 +2584,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     return res;
   }
 
-  CE.TGT = { moves, movesFor, simFor, simulate, pTouch, pEnd, pDown, quant, pTouchFormula, t50, history, sellLevels, verdictOf, odds, analyze, ncdf };
+  CE.TGT = { moves, simulate, pTouch, pEnd, pDown, quant, pTouchFormula, t50, history, sellLevels, verdictOf, odds, analyze, ncdf };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* binance.js — ia datele publice direct de la Binance (fără cont, fără chei). */
@@ -2744,13 +2612,11 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const hosts = good ? [good].concat(SPOT.filter((h) => h !== good)) : SPOT;
     let last = null;
     for (const h of hosts) {
-      try { const d = await getJson(h + path, ms); good = h; CE.health.mark('binance', true); return d; } catch (e) {
+      try { const d = await getJson(h + path, ms); good = h; return d; } catch (e) {
         last = e;
-        if (e.status === 400) { CE.health.mark('binance', true); throw e; } // a răspuns: doar perechea nu există
-        if (e.status === 429 || e.status === 418) { CE.health.mark('binance', false, 'prea multe cereri într-un timp scurt (limita Binance); revine singur'); throw e; }
+        if (e.status === 400 || e.status === 429 || e.status === 418) throw e;
       }
     }
-    CE.health.mark('binance', false, last && last.name === 'AbortError' ? 'nu a răspuns la timp' : 'nu răspunde (fără internet sau acces blocat în rețea)');
     throw last || new Error('Binance nu răspunde');
   }
   async function ping() { try { await spot('/api/v3/ping', 7000); return true; } catch (e) { return false; } }
@@ -2898,9 +2764,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       let sock, opened = false;
       try { sock = new WebSocket(url); } catch (e) { fails++; host++; retry(); return; }
       ws = sock;
-      sock.onopen = () => { opened = true; lastMsg = Date.now(); CE.health.mark('binance-live', true); };
+      sock.onopen = () => { opened = true; lastMsg = Date.now(); };
       sock.onmessage = (ev) => {
-        if (Date.now() - lastMsg > 5000) CE.health.mark('binance-live', true);
         lastMsg = Date.now();
         let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
         const d = m && m.data ? m.data : m;
@@ -2910,7 +2775,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
         tick({ symbol: d.s, last: +d.c, bid: +d.b, ask: +d.a, at: +d.E > 0 ? +d.E : now(), via: 'ws', chg24: +d.P });
       };
       sock.onerror = () => { /* urmează onclose */ };
-      sock.onclose = () => { if (ws === sock) ws = null; if (closed) return; fails++; if (!opened) host++; CE.health.mark('binance-live', false, opened ? 'legătura live s-a întrerupt; reîncerc singur' : 'legătura live nu pornește; iau prețul o dată la 5 secunde'); retry(); };
+      sock.onclose = () => { if (ws === sock) ws = null; if (closed) return; fails++; if (!opened) host++; retry(); };
     }
     // dacă legătura tace mai mult de 20 de secunde (ex. telefonul a fost blocat), o refacem
     const watch = setInterval(() => {
@@ -2948,26 +2813,18 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     } finally { clearTimeout(t); }
   }
   /* valoare proaspătă dacă e cazul; dacă sursa nu răspunde, ultima valoare salvată (cel mult 24 de ore), marcată „veche” */
-  /* cu cod PIN, nimic din ce cauți nu rămâne necriptat pe dispozitiv: rezultatele stau doar în memorie */
-  const priv = () => !!(CE.SRC && CE.SRC.private);
-  const hid = (key) => (/^fng/.test(key) ? 'fng' : /^cg-/.test(key) ? 'coingecko' : key);
   async function cached(key, ttl, fn, noStore) {
-    noStore = noStore || priv();
     const now = Date.now(), k = 'src:' + key, m = mem[key] || (noStore ? null : lsGet(k));
     if (m && now - m.at < ttl) return m.v;
     try {
       const v = await fn(), rec = { at: now, v };
       mem[key] = rec; if (!noStore) lsSet(k, rec);
-      CE.health.mark(hid(key), true);
       return v;
     } catch (e) {
-      CE.health.mark(hid(key), false, e && e.name === 'AbortError' ? 'nu a răspuns la timp' : e && /^HTTP 429/.test(e.message) ? 'prea multe cereri (limita sursei); revine singur' : 'nu răspunde acum');
       if (m && now - m.at < 24 * 36e5) return Object.assign({}, m.v, { stale: true });
       throw e;
     }
   }
-  /* șterge rezultatele păstrate pe dispozitiv (de exemplu când pui cod PIN) */
-  function clearStored() { try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith('src:')) localStorage.removeItem(k); } } catch (e) { /* ignor */ } }
 
   /* ---------- Fear & Greed ---------- */
   function fngLabel(v) {
@@ -3018,7 +2875,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     });
   }
 
-  CE.SRC = { fng, fngHistory, fngLabel, cgGlobal, cgCoin, getJson, clearStored, private: false };
+  CE.SRC = { fng, fngHistory, fngLabel, cgGlobal, cgCoin, getJson };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* update.js — actualizări automate.
@@ -3028,7 +2885,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
    Online (GitHub Pages): primește setările de pe laptop și oferă instalarea ca aplicație (Edge, Chrome). */
 (function () {
   'use strict';
-  const VERSION = '202611272351'; // înlocuit la asamblare: AAAALLZZOOMM
+  const VERSION = '202611271931'; // înlocuit la asamblare: AAAALLZZOOMM
   const UKEY = 'analizor-online', OFF = 'analizor-upd-off', IOFF = 'analizor-install-off';
   const isFile = location.protocol === 'file:';
   const $ = (s) => document.querySelector(s);
@@ -3064,41 +2921,19 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       return j && j.app === 'analizor-crypto' && /^\d{12}$/.test(j.version) ? j.version : null;
     } catch (e) { return null; } finally { clearTimeout(t); }
   }
-  /* datele de pe laptop merg cu tine la versiunea online, așa cum sunt (criptate, dacă ai cod PIN), în partea adresei
-     de după „#”, care nu pleacă spre niciun server; acolo se scriu doar dacă încă nu există date */
-  const withState = (base) => {
-    const raw = get(KEY), lk = get(KEY + '-lock');
-    return base + (raw ? '#import2=' + encodeURIComponent(JSON.stringify({ v: 2, s: raw, l: lk || null })) : '');
-  };
-  const isObj = (d) => d && typeof d === 'object' && !Array.isArray(d);
-  const isEnv = (d) => isObj(d) && d.enc === 1 && typeof d.iv === 'string' && typeof d.ct === 'string';
+  const withState = (base) => { const raw = get(KEY); return base + (raw ? '#import=' + encodeURIComponent(raw) : ''); };
+
+  /* online: setările aduse de pe laptop, doar dacă aici nu există încă */
   function importHash(key) {
     KEY = key || KEY;
-    const h = location.hash;
-    if (!h.startsWith('#import=') && !h.startsWith('#import2=')) return false;
+    if (!location.hash.startsWith('#import=')) return false;
     let ok = false;
     try {
-      if (h.startsWith('#import2=')) {
-        const p = JSON.parse(decodeURIComponent(h.slice(9)));
-        if (isObj(p) && typeof p.s === 'string' && !get(KEY)) {
-          const d = JSON.parse(p.s);
-          let lk = null;
-          try { lk = typeof p.l === 'string' ? JSON.parse(p.l) : null; } catch (e) { lk = null; }
-          const itOk = (x) => x === undefined || (Number.isInteger(x) && x >= 1e5 && x <= 5e6);
-          const lockOk = isObj(lk) && lk.v === 1 && isObj(lk.wp) && isObj(lk.wr) && typeof lk.salt === 'string' && typeof lk.rsalt === 'string' && itOk(lk.it) && itOk(lk.rit);
-          if (isEnv(d) ? lockOk : isObj(d)) {
-            set(KEY, p.s);
-            set(KEY + '-lock', isEnv(d) ? p.l : null);
-            ok = true;
-          }
-        }
-      } else {
-        const d = JSON.parse(decodeURIComponent(h.slice(8))); // format vechi: doar setările, necriptate
-        if (isObj(d) && !get(KEY)) {
-          const keep = {};
-          for (const k of ['coin', 'quote', 'style', 'manual', 'extra', 'extraCoin', 'settings', 'favs', 'acc']) if (k in d) keep[k] = d[k];
-          set(KEY, JSON.stringify(keep)); ok = true;
-        }
+      const d = JSON.parse(decodeURIComponent(location.hash.slice(8)));
+      if (d && typeof d === 'object' && !Array.isArray(d) && !get(KEY)) {
+        const keep = {};
+        for (const k of ['coin', 'quote', 'style', 'manual', 'extra', 'extraCoin', 'settings', 'favs']) if (k in d) keep[k] = d[k];
+        set(KEY, JSON.stringify(keep)); ok = true;
       }
     } catch (e) { /* ignor */ }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignor */ }
@@ -3175,9 +3010,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'updIn') { e.preventDefault(); activate(); } });
 
-  /* pe Windows, cu adresa legată: aplicația pleacă spre versiunea online (acolo se cere și codul PIN) */
-  const linked = () => isFile && !!get(UKEY);
-  window.UPD = { VERSION, verText, normUrl, remoteVersion, importHash, start, linked };
+  window.UPD = { VERSION, verText, normUrl, remoteVersion, importHash, start };
 })();
 
 /* app1.js — starea paginii, formulare, moduri de date (automat, lipire, capturi, manual) */
@@ -3236,46 +3069,23 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   const S = window.APP = {
     coin: 'PYTH', quote: 'AUTO', style: 'swing', mode: null, sets: {}, favs: ['BTC', 'ETH', 'PYTH'],
     manual: { coin: '', global: {}, tfs: {}, curTf: '4h' }, extra: {}, extraCoin: '', settings: { capital: '', riskPct: '1', feePct: '0,1' },
-    ov: {}, prefs: { mode: IN_CLAUDE ? 'expert' : 'simplu', lastBackup: 0 }, // în Claude datele se scriu de mână, deci se văd toate secțiunile
     report: null, tfs: null, chartTf: null, bt: null, source: null, isExample: false, shots: [], sample: null, sampleImages: false, sampleChecked: false,
     auto: { ok: IN_CLAUDE ? false : null, busy: false, symbol: null, quote: null, at: null, alt: null, ticker: null }, autoExtra: {},
     msg: { paste: '', shots: '', manual: '', auto: '' }, err: { paste: false, shots: false, manual: false, auto: false }
   };
   const H = window.HELP = { $, $$, esc, KEY, G_FIELDS, TF_FIELDS, TF_SELECTS, X_GROUPS, VALID_TF, IN_CLAUDE, LIMITS };
 
-  /* ---------- memorare locală (doar pe acest dispozitiv; criptat, dacă ai cod PIN — vezi lock.js) ---------- */
+  /* ---------- memorare locală (doar pe acest dispozitiv) ---------- */
   let saveT = null;
-  const snapshot = () => ({ coin: S.coin, quote: S.quote, style: S.style, manual: S.manual, extra: S.extra, extraCoin: S.extraCoin, settings: S.settings, favs: S.favs, acc: S.acc, ov: S.ov, prefs: S.prefs });
-  const write = (d) => { if (H.persist) return H.persist(d); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* fără memorare */ } return Promise.resolve(); };
   function save() {
     clearTimeout(saveT);
-    saveT = setTimeout(() => { saveT = null; write(snapshot()); }, 300);
-  }
-  /* scrie acum ce așteaptă (înainte de blocare sau când ieși din aplicație) */
-  function flush() { if (saveT === null) return H.persist && H.persist.idle ? H.persist.idle() : Promise.resolve(); clearTimeout(saveT); saveT = null; return write(snapshot()); }
-  /* copie curată a unui obiect venit din afară (copie de siguranță, adresă): doar valori simple, fără chei speciale */
-  function cleanObj(o, depth) {
-    const out = {};
-    if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
-    let n = 0;
-    for (const k of Object.keys(o)) {
-      if (++n > 400 || k === '__proto__' || k === 'constructor' || k === 'prototype' || k.length > 60) continue;
-      const v = o[k];
-      if (typeof v === 'string') out[k] = v.slice(0, 2000);
-      else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v;
-      else if (v && typeof v === 'object' && !Array.isArray(v) && depth > 0) out[k] = cleanObj(v, depth - 1);
-    }
-    return out;
+    saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ coin: S.coin, quote: S.quote, style: S.style, manual: S.manual, extra: S.extra, extraCoin: S.extraCoin, settings: S.settings, favs: S.favs, acc: S.acc })); } catch (e) { /* fără memorare */ } }, 300);
   }
   function load() {
-    if (H.readState) return H.readState();
-    try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && typeof d === 'object' && !d.enc) return d; } catch (e) { /* ignor */ }
+    try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && typeof d === 'object') return d; } catch (e) { /* ignor */ }
     return null;
   }
-  H.save = save; H.flush = flush; H.snapshot = snapshot;
-  // la ieșirea din aplicație (sau la repornire) scriu imediat ce așteaptă
-  window.addEventListener('pagehide', () => { flush(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  H.save = save;
 
   const curQuote = () => (S.quote !== 'AUTO' ? S.quote : (S.auto.quote || 'USDT'));
   const symbol = () => (S.coin + curQuote()).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -3345,7 +3155,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
 
   /* ---------- panourile modurilor ---------- */
   function panelAuto() {
-    let h = '<p>Scrii moneda sus și apeși „Analizează”: iau singur de la Binance prețul, lumânările de ' + esc(fetchList().map((t) => tfName(t)).join(', ')) + ', cartea de ordine și datele de futures.</p>';
+    let h = '<p>Scrii moneda sus și apeși „Analizează”: iau singur de la Binance prețul, lumânările pe ' + esc(fetchList().join(', ')) + ', cartea de ordine și datele de futures.</p>';
     const again = S.report && S.report.auto && S.auto.symbol && S.auto.symbol.indexOf(S.coin) === 0;
     h += '<div class="btns"><button class="btn" id="autoGo"' + (S.auto.busy ? ' disabled' : '') + '>' + (S.auto.busy ? 'Iau datele…' : (again ? 'Actualizează ' : 'Analizează ') + esc(S.coin || '')) + '</button></div>';
     if (S.favs.length) h += '<div class="favs" aria-label="Monedele tale"><span class="small">Monedele tale:</span>' + S.favs.map((c) => '<button data-fav="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
@@ -3444,7 +3254,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       setMsg('auto', 'Caut perechea ' + (S.quote === 'AUTO' ? 'cea mai lichidă' : coin + '/' + S.quote) + '…');
       const [pair, off] = await Promise.all([CE.BN.resolvePair(coin, S.quote), CE.BN.clockOffset().catch(() => null)]);
       S.auto.symbol = pair.symbol; S.auto.quote = pair.quote; S.auto.alt = pair.all; S.auto.ticker = pair.t;
-      setMsg('auto', 'Iau lumânările de ' + need.map((t) => tfName(t)).join(', ') + ' pentru ' + pair.symbol + '…');
+      setMsg('auto', 'Iau lumânările ' + need.join(', ') + ' pentru ' + pair.symbol + '…');
       const cap = nowS(); // ora Binance, nu a telefonului
       const res = await Promise.allSettled(need.map((tf) => CE.BN.klines(pair.symbol, tf, LIMITS[tf] || 500)));
       const sets = {}, failed = [];
@@ -3469,7 +3279,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       if (!S.favs.includes(coin)) { S.favs.unshift(coin); S.favs = S.favs.slice(0, 8); save(); }
       const notes = [];
       if (fin(off) && Math.abs(off) > 60000) notes.push('Ceasul dispozitivului e decalat cu ' + CE.nDe(Math.round(Math.abs(off) / 6e4), 'minute') + ' față de Binance; am folosit ora Binance.');
-      if (failed.length) notes.push('Nu am primit lumânările de ' + failed.map((t) => tfName(t)).join(', ') + '.');
+      if (failed.length) notes.push('Nu am primit ' + failed.join(', ') + '.');
       if (!fv) notes.push('Fără date futures pentru ' + coin + '.');
       if (coin !== 'BTC' && !S.btcSet) notes.push('Nu am primit trendul Bitcoin.');
       const alt = (pair.all || []).filter((a) => a.qv && a.quote !== pair.quote);
@@ -3839,22 +3649,13 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       if (typeof d.coin === 'string') S.coin = d.coin.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15) || 'PYTH';
       if (QUOTES.includes(d.quote)) S.quote = d.quote;
       if (CE.PREFS[d.style]) S.style = d.style;
-      if (d.manual && typeof d.manual === 'object') S.manual = Object.assign({ coin: '', global: {}, tfs: {}, curTf: '4h' }, cleanObj(d.manual, 2));
-      if (d.extra && typeof d.extra === 'object') S.extra = cleanObj(d.extra, 1);
-      if (typeof d.extraCoin === 'string') S.extraCoin = d.extraCoin.slice(0, 15);
-      if (d.settings && typeof d.settings === 'object') for (const k of ['capital', 'riskPct', 'feePct']) if (typeof d.settings[k] === 'string') S.settings[k] = d.settings[k].slice(0, 40);
+      if (d.manual && typeof d.manual === 'object') S.manual = Object.assign({ coin: '', global: {}, tfs: {}, curTf: '4h' }, d.manual);
+      if (d.extra && typeof d.extra === 'object') S.extra = d.extra;
+      if (typeof d.extraCoin === 'string') S.extraCoin = d.extraCoin;
+      if (d.settings && typeof d.settings === 'object') S.settings = Object.assign(S.settings, d.settings);
       if (d.acc && typeof d.acc === 'object' && S.acc) for (const k of Object.keys(S.acc)) if (typeof d.acc[k] === 'string') S.acc[k] = d.acc[k].slice(0, 40);
       if (Array.isArray(d.favs)) S.favs = d.favs.filter((x) => typeof x === 'string' && /^[A-Z0-9]{2,15}$/.test(x)).slice(0, 8);
-      if (d.ov && typeof d.ov === 'object' && !Array.isArray(d.ov)) {
-        S.ov = {};
-        for (const k of Object.keys(d.ov).slice(0, 2000)) { const o = d.ov[k]; if (o && fin(o.v) && k.length <= 120) S.ov[k] = { v: +o.v, auto: fin(o.auto) ? +o.auto : null, t: fin(o.t) ? +o.t : 0, l: typeof o.l === 'string' ? o.l.slice(0, 120) : '' }; }
-      }
-      if (d.prefs && typeof d.prefs === 'object') {
-        if (d.prefs.mode === 'expert' || d.prefs.mode === 'simplu') S.prefs.mode = d.prefs.mode;
-        if (fin(d.prefs.lastBackup)) S.prefs.lastBackup = +d.prefs.lastBackup;
-      }
     }
-    applyMode();
     const hasManual = Object.keys(S.manual.tfs || {}).some((tf) => tfFilled(tf));
     if (IN_CLAUDE) {
       if (!d) { // prima vizită în Claude: exemplul cu valorile din capturile tale
@@ -3877,412 +3678,12 @@ html.locking body>*:not(#lockScr){visibility:hidden}
       syncTop(); S.mode = 'auto'; window.UI.render(); renderPanels();
       // pe Windows, dacă e legat de adresa de pe GitHub, pornește cu versiunea de acolo (cea mai nouă)
       const U = window.UPD;
-      if (U && !H.updDone) U.start(KEY, false).then((leaving) => { if (!leaving) checkAuto(true); }, () => checkAuto(true));
+      if (U) U.start(KEY, false).then((leaving) => { if (!leaving) checkAuto(true); }, () => checkAuto(true));
       else checkAuto(true);
     }
   }
   H.boot = boot;
-  /* modul simplu ascunde calculele din spate (secțiunile marcate „xp”); modul expert arată tot */
-  function applyMode() { document.body.classList.toggle('simple', S.prefs.mode !== 'expert'); document.body.classList.toggle('expert', S.prefs.mode === 'expert'); }
-  H.applyMode = applyMode;
-  H.setMode = (m) => { S.prefs.mode = m === 'expert' ? 'expert' : 'simplu'; applyMode(); save(); document.dispatchEvent(new CustomEvent('mode-change')); };
   H.EXAMPLE = EXAMPLE;
-})();
-
-/* lock.js — codul PIN și criptarea datelor de pe dispozitiv.
-   • Fără cod PIN: datele stau doar pe acest dispozitiv, în memoria browserului, necriptate.
-   • Cu cod PIN (4 cifre): tot ce salvează aplicația e criptat (AES-GCM, 256 de biți) cu o cheie aleatoare.
-     Cheia e închisă de două ori: cu codul PIN (PBKDF2-SHA256, 600.000 de pași, ca fiecare încercare să fie lentă)
-     și cu cheia de recuperare pe care o scrii pe hârtie. Codul PIN nu e salvat nicăieri.
-   • După greșeli repetate aștepți tot mai mult; aplicația se blochează singură când n-o folosești câteva minute.
-   • Copia de siguranță, cu cod PIN, se deschide doar cu cheia de recuperare (un cod de 4 cifre poate fi ghicit
-     de un calculator dacă cineva are fișierul; cheia de 16 caractere, nu).
-   • În Claude nu există cod PIN: acolo pagina e doar o demonstrație. */
-(function () {
-  'use strict';
-  const CE = window.CE, H = window.HELP;
-  const { $, esc, KEY } = H;
-  const { fin } = CE;
-  const LKEY = KEY + '-lock', IT_PIN = 600000, IT_REC = 150000;
-  const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // fără 0/O, 1/I/L: se citesc greșit de pe hârtie
-  const DELAYS = [0, 0, 0, 30, 60, 300, 900, 3600]; // secunde de așteptare după a câta greșeală
-  const te = new TextEncoder(), td = new TextDecoder();
-  const subtle = () => (window.crypto && window.crypto.subtle && window.isSecureContext !== false ? window.crypto.subtle : null);
-
-  /* ---------- criptare ---------- */
-  const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
-  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const rnd = (n) => window.crypto.getRandomValues(new Uint8Array(n));
-  async function kdf(secret, salt, it) {
-    const base = await subtle().importKey('raw', te.encode(secret), 'PBKDF2', false, ['deriveKey']);
-    return subtle().deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: it }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-  }
-  async function seal(key, bytes) { const iv = rnd(12); return { iv: b64(iv), ct: b64(new Uint8Array(await subtle().encrypt({ name: 'AES-GCM', iv }, key, bytes))) }; }
-  async function openBox(key, box) { return new Uint8Array(await subtle().decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.ct))); }
-  const importDek = (raw) => subtle().importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
-  function newRecovery() {
-    let out = '';
-    while (out.length < 16) for (const x of rnd(32)) if (x < 248 && out.length < 16) out += ALPH[x % 31]; // 248 = 8 × 31: fără înclinare
-    return out.match(/.{4}/g).join('-');
-  }
-  const normRec = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-  /* ---------- ce e salvat ---------- */
-  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const itOk = (x) => Number.isInteger(x) && x >= 1e5 && x <= 5e6; // un număr de pași absurd ar bloca deschiderea
-  const boxOk = (b) => !!(b && typeof b.iv === 'string' && typeof b.ct === 'string');
-  function readMeta() {
-    try {
-      const m = JSON.parse(lsGet(LKEY) || 'null');
-      return m && m.v === 1 && boxOk(m.wp) && boxOk(m.wr) && typeof m.salt === 'string' && typeof m.rsalt === 'string' && itOk(m.it || IT_PIN) && itOk(m.rit || IT_REC) ? m : null;
-    } catch (e) { return null; }
-  }
-  function writeMeta(m) { try { if (m) localStorage.setItem(LKEY, JSON.stringify(m)); else localStorage.removeItem(LKEY); return true; } catch (e) { return false; } }
-  function envOf(raw) { try { const d = JSON.parse(raw); return d && d.enc === 1 && typeof d.iv === 'string' && typeof d.ct === 'string' ? d : null; } catch (e) { return null; } }
-
-  let DEK = null, plain = null, locked = false, frozen = false, chain = Promise.resolve();
-  async function writeNow(obj) {
-    if (locked || frozen) return; // nu scriu niciodată peste datele criptate înainte să le deschizi
-    const txt = JSON.stringify(obj);
-    try {
-      if (DEK) { const box = await seal(DEK, te.encode(txt)); localStorage.setItem(KEY, JSON.stringify({ enc: 1, iv: box.iv, ct: box.ct })); }
-      else localStorage.setItem(KEY, txt);
-    } catch (e) { /* fără memorare */ }
-  }
-  function persist(obj) { chain = chain.then(() => writeNow(obj), () => writeNow(obj)); return chain; }
-  persist.idle = () => chain;
-  H.persist = persist;
-  H.readState = () => {
-    if (plain) return plain;
-    if (locked) return null;
-    const raw = lsGet(KEY);
-    if (!raw || envOf(raw)) return null;
-    try { const d = JSON.parse(raw); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; }
-  };
-
-  /* ---------- deblocare ---------- */
-  async function tryPin(pin) {
-    const m = readMeta();
-    if (!m) return { bad: true, fails: 0, wait: 0 };
-    if (m.until && Date.now() < m.until) return { wait: m.until - Date.now(), fails: m.fails || 0 };
-    let raw = null;
-    try { raw = await openBox(await kdf(String(pin), unb64(m.salt), m.it || IT_PIN), m.wp); } catch (e) { raw = null; }
-    if (!raw) {
-      m.fails = (m.fails || 0) + 1;
-      m.until = Date.now() + DELAYS[Math.min(m.fails, DELAYS.length - 1)] * 1000;
-      writeMeta(m);
-      return { bad: true, fails: m.fails, wait: Math.max(0, m.until - Date.now()) };
-    }
-    if (m.fails || m.until) { m.fails = 0; m.until = 0; writeMeta(m); }
-    return { raw };
-  }
-  async function tryRecovery(text) {
-    const m = readMeta();
-    if (!m || normRec(text).length !== 16) return null;
-    try { return await openBox(await kdf(normRec(text), unb64(m.rsalt), m.rit || IT_REC), m.wr); } catch (e) { return null; }
-  }
-  async function setPinFromRaw(raw, pin) {
-    const m = readMeta(), salt = rnd(16);
-    m.salt = b64(salt); m.it = IT_PIN; m.wp = await seal(await kdf(String(pin), salt, IT_PIN), raw); m.fails = 0; m.until = 0;
-    writeMeta(m);
-  }
-  async function finishUnlock(raw) {
-    DEK = await importDek(raw);
-    const r = lsGet(KEY), env = envOf(r);
-    let data = null;
-    if (env) { try { data = JSON.parse(td.decode(await openBox(DEK, env))); } catch (e) { data = null; } }
-    else if (r) { try { data = JSON.parse(r); } catch (e) { data = null; } }
-    plain = data && typeof data === 'object' && !Array.isArray(data) ? data : null;
-    locked = false;
-    if (CE.SRC) CE.SRC.private = true;
-    hideScreen();
-    H.boot();
-    if (!env && plain) persist(H.snapshot()); // erau necriptate: le criptez acum
-    armAuto();
-  }
-
-  /* ---------- ecranul de blocare ---------- */
-  let entry = '', mode = 'unlock', first = '', busy = false, waitT = null, recRaw = null;
-  const scr = () => $('#lockScr');
-  function showScreen(html) {
-    let el = scr();
-    if (!el) { el = document.createElement('div'); el.id = 'lockScr'; el.className = 'lockscr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'lkT'); document.body.appendChild(el); }
-    el.innerHTML = '<div class="lkbox">' + html + '</div>';
-    el.hidden = false;
-    document.documentElement.classList.add('locking');
-  }
-  function hideScreen() { const el = scr(); if (el) { el.hidden = true; el.innerHTML = ''; } document.documentElement.classList.remove('locking'); }
-  const PAD = '<div class="pad" role="group" aria-label="Tastatură">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k) => (k ? '<button type="button" data-lk="' + k + '"' + (k === '⌫' ? ' aria-label="Șterge o cifră"' : '') + '>' + k + '</button>' : '<span></span>')).join('') + '</div>';
-  const TITLES = { unlock: 'Scrie codul PIN', new1: 'Alege un cod PIN nou (4 cifre)', new2: 'Scrie din nou codul nou' };
-  function padScreen(msg, err) {
-    showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">' + esc(TITLES[mode]) + '</h2><div class="dots" aria-hidden="true">' + [0, 1, 2, 3].map((i) => '<i' + (i < entry.length ? ' class="on"' : '') + '></i>').join('') + '</div>' +
-      '<p class="lkmsg' + (err ? ' err' : '') + '" id="lkMsg" role="status" aria-live="polite">' + esc(msg || '') + '</p>' + PAD +
-      (mode === 'unlock' ? '<button type="button" class="lklink" id="lkForgot">Am uitat codul</button>' : ''));
-  }
-  function dots() { const d = document.querySelectorAll('#lockScr .dots i'); d.forEach((x, i) => x.classList.toggle('on', i < entry.length)); }
-  const mmss = (ms) => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  function waitFor(ms) {
-    clearInterval(waitT);
-    const end = Date.now() + ms, tickW = () => {
-      const left = end - Date.now(), m = $('#lkMsg');
-      if (left <= 0) { clearInterval(waitT); waitT = null; if (m) { m.textContent = 'Poți încerca din nou.'; m.classList.remove('err'); } setPad(true); return; }
-      if (m) { m.textContent = 'Prea multe greșeli. Mai încearcă peste ' + mmss(left) + '.'; m.classList.add('err'); }
-    };
-    setPad(false); tickW(); waitT = setInterval(tickW, 500);
-  }
-  function setPad(on) { document.querySelectorAll('#lockScr .pad button').forEach((b) => { b.disabled = !on; }); }
-  async function key(k) {
-    if (busy || waitT) return;
-    if (k === '⌫') { entry = entry.slice(0, -1); dots(); return; }
-    if (!/^\d$/.test(k) || entry.length >= 4) return;
-    entry += k; dots();
-    if (entry.length < 4) return;
-    const pin = entry; entry = '';
-    if (mode === 'new1') { first = pin; mode = 'new2'; padScreen('Încă o dată, ca să fiu sigur că l-ai scris bine.'); return; }
-    if (mode === 'new2') {
-      if (pin !== first) { mode = 'new1'; first = ''; padScreen('Codurile nu sunt la fel. Alege din nou.', true); return; }
-      busy = true; padScreen('Salvez codul nou…'); setPad(false);
-      await setPinFromRaw(recRaw, pin); const raw = recRaw; recRaw = null; busy = false;
-      await finishUnlock(raw); return;
-    }
-    busy = true; const m = $('#lkMsg'); if (m) { m.textContent = 'Verific…'; m.classList.remove('err'); } setPad(false);
-    const r = await tryPin(pin);
-    busy = false;
-    if (r.raw) { await finishUnlock(r.raw); return; }
-    dots(); setPad(true);
-    const box = scr() && scr().querySelector('.dots'); if (box) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
-    if (r.wait > 0) waitFor(r.wait);
-    else if (m) { m.textContent = 'Cod greșit.' + (r.fails >= 2 ? ' După încă o greșeală aștepți puțin înainte să mai încerci.' : ''); m.classList.add('err'); }
-  }
-  function recoveryScreen(msg, err) {
-    showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">Cheia de recuperare</h2><p>Scrie cheia de pe hârtie: 16 caractere, de forma K7QD-M2XP-… (liniuțele și spațiile nu contează).</p>' +
-      '<label class="lkin"><span class="sr">Cheia de recuperare</span><input id="lkRec" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>' +
-      '<p class="lkmsg' + (err ? ' err' : '') + '" id="lkMsg" role="status" aria-live="polite">' + esc(msg || '') + '</p>' +
-      '<div class="btns"><button type="button" class="btn" id="lkRecGo">Deblochează</button><button type="button" class="btn ghost" id="lkBack">Înapoi</button></div>' +
-      '<p class="small lkwipe">Nu mai ai nici cheia? Datele nu pot fi deschise fără ea. <button type="button" class="lklink" id="lkWipe">Șterge datele și începe de la zero</button></p>');
-    setTimeout(() => { const i = $('#lkRec'); if (i) i.focus(); }, 50);
-  }
-  function wipeScreen() {
-    showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">Ștergi tot de pe acest dispozitiv?</h2><p>Se șterg planurile, valorile tale, codul PIN și tot ce ai salvat în aplicație pe acest dispozitiv. Nu se poate anula. Dacă ai o copie de siguranță, o poți restaura după aceea din „Setări”, cu cheia ei de recuperare.</p>' +
-      '<div class="btns"><button type="button" class="btn danger" id="lkWipeYes">Da, șterge tot</button><button type="button" class="btn ghost" id="lkBack">Renunță</button></div>');
-  }
-  async function recoveryGo() {
-    const inp = $('#lkRec'), v = inp ? inp.value : '';
-    if (normRec(v).length !== 16) { recoveryScreen('Cheia are 16 caractere (fără liniuțe). Verifică ce ai scris.', true); const i = $('#lkRec'); if (i) i.value = v; return; }
-    const m = $('#lkMsg'); if (m) m.textContent = 'Verific…';
-    const raw = await tryRecovery(v);
-    if (!raw) { recoveryScreen('Cheia nu se potrivește. Verifică literele (de exemplu B și 8, S și 5).', true); const i = $('#lkRec'); if (i) i.value = v; return; }
-    recRaw = raw; mode = 'new1'; entry = ''; padScreen('Cheia e bună. Acum alege un cod PIN nou.');
-  }
-  function brokenScreen() {
-    showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">Datele nu pot fi deschise</h2><p>Pe acest dispozitiv sunt date criptate, dar lipsește partea care le deschide (probabil a fost ștearsă). Poți începe de la zero; dacă ai o copie de siguranță, o restaurezi apoi din „Setări”, cu cheia ei de recuperare.</p>' +
-      '<div class="btns"><button type="button" class="btn danger" id="lkWipeYes">Începe de la zero</button></div>');
-  }
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('#lockScr button'); if (!t) return;
-    if (t.dataset.lk) { key(t.dataset.lk); return; }
-    if (t.id === 'lkForgot') recoveryScreen();
-    else if (t.id === 'lkRecGo') recoveryGo();
-    else if (t.id === 'lkBack') { mode = 'unlock'; entry = ''; recRaw = null; padScreen(); const m = readMeta(); if (m && m.until > Date.now()) waitFor(m.until - Date.now()); }
-    else if (t.id === 'lkWipe') wipeScreen();
-    else if (t.id === 'lkWipeYes') wipeAll();
-  });
-  document.addEventListener('keydown', (e) => {
-    const el = scr(); if (!el || el.hidden) return;
-    if (e.target && e.target.id === 'lkRec') { if (e.key === 'Enter') recoveryGo(); return; }
-    if (/^\d$/.test(e.key)) { e.preventDefault(); key(e.key); } else if (e.key === 'Backspace') { e.preventDefault(); key('⌫'); }
-  });
-
-  /* ---------- blocare automată ---------- */
-  let armed = false, lastAct = Date.now(), hidAt = 0;
-  function autoMin() { const m = readMeta(); return m ? (fin(m.auto) ? m.auto : 5) : null; }
-  function armAuto() {
-    if (armed || !readMeta()) return;
-    armed = true;
-    const act = () => { lastAct = Date.now(); };
-    for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) window.addEventListener(ev, act, { passive: true, capture: true });
-    document.addEventListener('visibilitychange', () => {
-      const a = autoMin();
-      if (document.hidden) { hidAt = Date.now(); H.flush(); return; }
-      if (a !== null && hidAt && Date.now() - hidAt >= a * 60000) { lockNow(); return; }
-      hidAt = 0; lastAct = Date.now();
-    });
-    setInterval(() => { const a = autoMin(); if (a !== null && !document.hidden && Date.now() - lastAct >= Math.max(a, 5) * 60000) lockNow(); }, 15000);
-  }
-  async function lockNow() {
-    if (!readMeta()) return;
-    try { await H.flush(); } catch (e) { /* ignor */ }
-    frozen = true;
-    location.reload();
-  }
-  function wipeAll() {
-    frozen = true;
-    try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && (k.startsWith('analizor') || k.startsWith('src:'))) localStorage.removeItem(k); } } catch (e) { /* ignor */ }
-    location.replace(location.pathname + location.search);
-  }
-
-  /* ---------- pornire: întâi codul, apoi aplicația ---------- */
-  H.start = function () {
-    if (H.IN_CLAUDE) { hideScreen(); H.boot(); return; }
-    if (window.UPD) window.UPD.importHash(KEY); // ce vine de pe laptop (criptat sau nu) se scrie întâi
-    const m = readMeta(), env = envOf(lsGet(KEY));
-    if (!m && !env) { hideScreen(); H.boot(); return; }
-    locked = true; // de aici, nimic nu se scrie până nu deschizi datele
-    if (!subtle()) { showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">Datele sunt criptate</h2><p>Browserul de acum nu poate deschide date criptate (lipsește WebCrypto, de obicei pe o adresă fără https). Deschide aplicația de la adresa ei obișnuită.</p>'); return; }
-    if (!m) { brokenScreen(); return; }
-    const ask = () => { mode = 'unlock'; entry = ''; padScreen(); if (m.until && m.until > Date.now()) waitFor(m.until - Date.now()); };
-    // Windows, legat de GitHub: întâi încerc versiunea online (datele merg criptate), ca să nu ceară codul de două ori
-    if (window.UPD && window.UPD.linked && window.UPD.linked()) {
-      showScreen('<p class="lkapp">Analizor</p><h2 id="lkT">Deschid ultima versiune…</h2>');
-      H.updDone = true;
-      window.UPD.start(KEY, false).then((leaving) => { if (!leaving) ask(); }, ask);
-      return;
-    }
-    ask();
-  };
-
-  /* ---------- pentru „Setări” ---------- */
-  async function enable(pin) {
-    if (!subtle()) throw new Error('Browserul nu are criptare (WebCrypto).');
-    const raw = rnd(32), rec = newRecovery(), salt = rnd(16), rsalt = rnd(16);
-    const m = { v: 1, it: IT_PIN, salt: b64(salt), wp: await seal(await kdf(String(pin), salt, IT_PIN), raw), rit: IT_REC, rsalt: b64(rsalt), wr: await seal(await kdf(normRec(rec), rsalt, IT_REC), raw), fails: 0, until: 0, auto: 5, t: Date.now() };
-    return {
-      rec,
-      async commit() {
-        DEK = await importDek(raw);
-        if (!writeMeta(m)) { DEK = null; throw new Error('Nu pot salva pe acest dispozitiv.'); }
-        if (CE.SRC) { CE.SRC.private = true; CE.SRC.clearStored(); }
-        await persist(H.snapshot());
-        armAuto();
-      }
-    };
-  }
-  async function change(oldPin, newPin) { const r = await tryPin(oldPin); if (!r.raw) return r; await setPinFromRaw(r.raw, newPin); return { ok: true }; }
-  async function disable(pin) {
-    const r = await tryPin(pin); if (!r.raw) return r;
-    DEK = null; writeMeta(null);
-    if (CE.SRC) CE.SRC.private = false;
-    await persist(H.snapshot());
-    return { ok: true };
-  }
-  async function renew(pin) {
-    const r = await tryPin(pin); if (!r.raw) return r;
-    const rec = newRecovery(), rsalt = rnd(16), wr = await seal(await kdf(normRec(rec), rsalt, IT_REC), r.raw);
-    return { rec, commit() { const m = readMeta(); if (!m) return; m.rsalt = b64(rsalt); m.rit = IT_REC; m.wr = wr; writeMeta(m); } };
-  }
-  function setAuto(min) { const m = readMeta(); if (!m) return; m.auto = [0, 1, 5, 15, 60].includes(+min) ? +min : 5; writeMeta(m); }
-
-  /* copia de siguranță: un fișier; cu cod PIN e criptată și se deschide doar cu cheia de recuperare */
-  async function backupText() {
-    await H.flush();
-    const snap = H.snapshot(), m = readMeta();
-    const out = { app: 'analizor-crypto', kind: 'copie', v: 1, made: Date.now(), version: window.UPD ? window.UPD.VERSION : '' };
-    if (DEK && m) { out.enc = 1; out.box = await seal(DEK, te.encode(JSON.stringify(snap))); out.lock = { rit: m.rit || IT_REC, rsalt: m.rsalt, wr: m.wr }; }
-    else out.data = snap;
-    return JSON.stringify(out);
-  }
-  function parseBackup(text) {
-    let j;
-    try { j = JSON.parse(text); } catch (e) { return { err: 'Fișierul nu e o copie a aplicației (nu îl pot citi).' }; }
-    if (!j || typeof j !== 'object' || j.app !== 'analizor-crypto' || j.kind !== 'copie') return { err: 'Fișierul nu e o copie făcută de această aplicație.' };
-    if (j.enc === 1) return boxOk(j.box) && j.lock && boxOk(j.lock.wr) && typeof j.lock.rsalt === 'string' && itOk(j.lock.rit || IT_REC) ? { enc: true, j, made: fin(j.made) ? j.made : null } : { err: 'Copia e criptată, dar e incompletă.' };
-    return j.data && typeof j.data === 'object' && !Array.isArray(j.data) ? { enc: false, data: j.data, made: fin(j.made) ? j.made : null } : { err: 'Copia e goală.' };
-  }
-  async function openBackup(j, recText) {
-    if (normRec(recText).length !== 16) return null;
-    try {
-      const raw = await openBox(await kdf(normRec(recText), unb64(j.lock.rsalt), j.lock.rit || IT_REC), j.lock.wr);
-      const d = JSON.parse(td.decode(await openBox(await importDek(raw), j.box)));
-      return d && typeof d === 'object' && !Array.isArray(d) ? d : null;
-    } catch (e) { return null; }
-  }
-  /* înlocuiește datele de acum cu cele din copie și repornește (cu cod PIN aici, se criptează cu cheia de aici) */
-  async function restore(data) { await H.flush(); plain = null; await persist(data); frozen = true; location.reload(); }
-
-  window.LOCK = {
-    available: () => !!subtle() && !H.IN_CLAUDE, enabled: () => !!readMeta(), autoMin, setAuto, enable, change, disable, renew, lockNow, wipeAll,
-    backupText, parseBackup, openBackup, restore, normRec, newRecovery, _kdf: kdf, IT_PIN, IT_REC
-  };
-})();
-
-/* ov.js — „automat, dar poți schimba de mână”.
-   Orice valoare calculată poate primi o valoare scrisă de tine. Valoarea ta rămâne până o ștergi (↺),
-   iar lângă ea vezi mereu ce ar calcula aplicația acum. Revenire la automat: pe valoare, pe secțiune sau peste tot.
-   Valorile tale stau în S.ov (salvate odată cu restul datelor, criptat dacă ai cod PIN). */
-(function () {
-  'use strict';
-  const CE = window.CE, S = window.APP, H = window.HELP;
-  const { $, esc } = H;
-  const { fin, fmtNum, parseNum } = CE;
-  if (!S.ov || typeof S.ov !== 'object') S.ov = {};
-  const META = {}; // cheie -> { label, fmt, check, onSave } pentru fereastra de modificare, înregistrate la desenare
-
-  function changed() { document.dispatchEvent(new CustomEvent('ov-change')); }
-  const OV = {
-    /* valoarea folosită: a ta dacă ai scris una, altfel cea automată */
-    get(key, auto) { const o = S.ov[key]; return o && fin(o.v) ? o.v : auto; },
-    is(key) { const o = S.ov[key]; return !!(o && fin(o.v)); },
-    set(key, v, auto) { const m = META[key]; S.ov[key] = { v: +v, auto: fin(auto) ? +auto : null, t: Date.now(), l: m && m.label ? String(m.label).slice(0, 120) : '' }; H.save(); changed(); },
-    reset(key) { if (key in S.ov) { delete S.ov[key]; H.save(); changed(); } },
-    resetPrefix(prefix) { let n = 0; for (const k of Object.keys(S.ov)) if (k.startsWith(prefix)) { delete S.ov[k]; n++; } if (n) { H.save(); changed(); } return n; },
-    resetAll() { const n = Object.keys(S.ov).length; S.ov = {}; H.save(); changed(); return n; },
-    count(prefix) { return Object.keys(S.ov).filter((k) => !prefix || k.startsWith(prefix)).length; },
-    list() { return Object.keys(S.ov).sort().map((k) => Object.assign({ key: k }, S.ov[k], { label: (META[k] && META[k].label) || S.ov[k].l || k, fmt: META[k] && META[k].fmt })); },
-    /* valoarea afișată, atinsă = o schimbi. opțiuni: label, fmt (număr -> text), check (număr -> avertisment sau ''), cls,
-       after (html pus imediat după valoare, înaintea notei „manual”) */
-    field(key, auto, o) {
-      o = o || {};
-      const fmt = o.fmt || ((x) => fmtNum(x, 2)), man = OV.is(key), v = man ? S.ov[key].v : auto;
-      META[key] = { label: o.label || key, fmt, check: o.check || null, auto };
-      let h = '<button type="button" class="ovf' + (man ? ' man' : '') + (o.cls ? ' ' + o.cls : '') + '" data-ov="' + esc(key) + '" aria-label="' + esc((o.label || 'Valoare') + ': ' + (fin(v) ? fmt(v) : '—') + (man ? ', scrisă de tine' : ', calculată automat') + '. Atinge ca s-o schimbi.') + '">' + esc(fin(v) ? fmt(v) : '—') + '<span class="ovp" aria-hidden="true">✎</span></button>' + (o.after || '');
-      if (man) {
-        const then = S.ov[key].auto, drift = fin(auto) && fin(then) && then !== 0 && Math.abs(auto / then - 1) > 0.05;
-        h += '<span class="ovm"><button type="button" class="ovr" data-ovreset="' + esc(key) + '" aria-label="Revino la valoarea automată">↺</button> manual · automat: <span class="nw">' + esc(fin(auto) ? fmt(auto) : '—') + '</span>' + (drift ? ' (s-a schimbat de când ai scris valoarea ta)' : '') + '</span>';
-        const w = o.check ? o.check(v) : '';
-        if (w) h += '<span class="ovw">' + esc(w) + '</span>';
-      }
-      return h;
-    },
-    /* butonul „Revino la automat” pentru o secțiune, doar dacă ai ceva schimbat în ea */
-    resetBtn(prefix, what) {
-      if (!prefix) return '';
-      const n = OV.count(prefix);
-      return n ? '<p class="small ovsec">Ai ' + esc(n === 1 ? 'o valoare schimbată' : CE.nDe(n, 'valori schimbate')) + ' de mână ' + esc(what || 'aici') + '. <button type="button" class="btn ghost" data-ovprefix="' + esc(prefix) + '">↺ Revino la automat</button></p>' : '';
-    }
-  };
-
-  /* fereastra în care scrii valoarea ta */
-  function sheet(key) {
-    const m = META[key] || { label: key, fmt: (x) => fmtNum(x, 2) }, cur = OV.get(key, m.auto);
-    let box = $('#ovSheet');
-    if (!box) { box = document.createElement('div'); box.id = 'ovSheet'; box.className = 'sheetbg'; document.body.appendChild(box); }
-    box.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovT"><h3 id="ovT">' + esc(m.label) + '</h3>' +
-      '<p class="small">Calculat automat: <b>' + esc(fin(m.auto) ? m.fmt(m.auto) : '—') + '</b>. Scrie valoarea ta; rămâne până apeși „Revino la automat”.</p>' +
-      '<label class="fld1">Valoarea ta<input id="ovIn" inputmode="decimal" autocomplete="off" value="' + esc(fin(cur) ? H.fmtExact(cur) : '') + '"></label><p class="small" id="ovMsg" aria-live="polite"></p>' +
-      '<div class="btns"><button type="button" class="btn" id="ovSave">Salvează</button>' + (OV.is(key) ? '<button type="button" class="btn ghost" id="ovAuto">↺ Revino la automat</button>' : '') + '<button type="button" class="btn ghost" id="ovNo">Renunță</button></div></div>';
-    box.hidden = false;
-    const inp = $('#ovIn'); setTimeout(() => { inp.focus(); inp.select(); }, 30);
-    const close = () => { box.hidden = true; box.innerHTML = ''; delete box.dataset.warned; };
-    const save = () => {
-      const v = parseNum(inp.value);
-      if (!fin(v) || v < 0) { $('#ovMsg').textContent = 'Nu înțeleg numărul. Scrie de exemplu 0,0412.'; return; }
-      const w = m.check ? m.check(v) : '';
-      if (w && box.dataset.warned !== String(v)) { const el = $('#ovMsg'); el.textContent = w + ' Apasă din nou „Salvează” dacă vrei totuși valoarea asta.'; el.className = 'small lwarn2'; box.dataset.warned = String(v); return; }
-      delete box.dataset.warned; close(); OV.set(key, v, m.auto);
-    };
-    $('#ovSave').onclick = save;
-    inp.onkeydown = (e) => { if (e.key === 'Enter') save(); if (e.key === 'Escape') close(); };
-    if ($('#ovAuto')) $('#ovAuto').onclick = () => { close(); OV.reset(key); };
-    $('#ovNo').onclick = close;
-    box.onclick = (e) => { if (e.target === box) close(); };
-  }
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.ov) { sheet(t.dataset.ov); return; }
-    if (t.dataset.ovreset) { OV.reset(t.dataset.ovreset); return; }
-    if (t.dataset.ovprefix) { OV.resetPrefix(t.dataset.ovprefix); }
-  });
-  window.OV = OV;
 })();
 
 /* app3.js — tab-ul „Plan”: spui ce vrei să faci (suma, cât timp ții moneda, prețul la care crezi că ajunge), alegi moneda,
@@ -4300,11 +3701,6 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   const icon = (ok) => (ok === null || ok === undefined ? '<span class="ic q" role="img" aria-label="necunoscut">?</span>' : ok ? '<span class="ic y" role="img" aria-label="da">✓</span>' : '<span class="ic n" role="img" aria-label="nu">✕</span>');
   const more = (id, label) => '<button class="more" data-lesson="' + esc(id) + '">' + esc(label) + '</button>';
   const pc = (x, d) => (fin(x) ? fmtNum(x * 100, d === undefined ? 0 : d) + '%' : '—');
-  /* o șansă (din istoric sau din simulare) nu e niciodată sigură: nu scriu 0% sau 100% */
-  const pcp = (x) => (!fin(x) ? '—' : x >= 0.955 ? 'peste 95%' : x < 0.015 ? 'sub 2%' : fmtNum(x * 100, 0) + '%');
-  const kvH = (label, html, cls) => '<div class="' + (cls || '') + '"><span>' + esc(label) + '</span><b>' + html + '</b></div>';
-  const OV = window.OV;
-  const ovOr = (key, x) => (OV.is(key) ? S.ov[key].v : x); // valoarea ta, dacă ai scris una
   const sc = (x) => CE.fmtScore(x);
   const money = (x, q) => (fin(x) ? fmtNum(x, x >= 100 ? 0 : 2) + ' ' + q : '—');
   const b = (x) => '<b>' + esc(x) + '</b>';
@@ -4355,8 +3751,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     else note = 'Prețurile sunt pe ' + R.symbol + ' (aștept prețul live pe perechea ta ca să le convertesc exact).';
     const mid = ok && H.tradeMid ? H.tradeMid() : null, minBuy = ok && info.bidDown > 0 && fin(mid) && mid > 0 ? info.bidDown * mid : 0;
     const maxSell = ok && info.askUp > 0 && fin(mid) && mid > 0 ? info.askUp * mid : 0; // Binance nu primește vânzări mai sus de atât
-    const inv = (v) => (ok && c.ratio > 0 ? v / c.ratio : v); // un preț scris de tine pe perechea ta → pe perechea analizată
-    return { ok, info, pxOf, qtyOf, fmt, fq, note, inv, minOrder: ok && info.minNotional ? info.minNotional : 0, minBuy, maxSell };
+    return { ok, info, pxOf, qtyOf, fmt, fq, note, minOrder: ok && info.minNotional ? info.minNotional : 0, minBuy, maxSell };
   }
 
   /* ---------- tab-ul Plan ---------- */
@@ -4461,7 +3856,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (!hd) { box.innerHTML = '<div class="sec"><p><b>Scrie cât timp ții moneda</b> (de exemplu 1 an) ca să-ți fac planul.</p></div>'; chips(null); return; }
     const C = context(R, ph, ext, hd);
     chips(C);
-    box.innerHTML = [coinNote(R), adviceHtml(C), targetHtml(C), hd.kind === 'scurt' ? shortHtml(C) : longHtml(C), phaseHtml(R, ph, ext), fundHtml(R, ext), testHtml(R), howHtml(C), simpleHint()].join('');
+    box.innerHTML = [coinNote(R), adviceHtml(C), targetHtml(C), hd.kind === 'scurt' ? shortHtml(C) : longHtml(C), phaseHtml(R, ph, ext), fundHtml(R, ext), testHtml(R), howHtml(C)].join('');
     if (S.accBt && S.accBt.coin === R.baseCoin) renderTest();
   }
   /* tot ce trebuie pentru plan, calculat o singură dată */
@@ -4470,72 +3865,17 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const C = { R, ph, ext, hd, st, q, tc, P0, amount, coin: R.baseCoin, now: tc.pxOf(P0, 'near') || P0 };
     const mid = tc.ok && H.tradeMid ? H.tradeMid() : null;
     C.live = fin(mid) && mid > 0 ? mid : C.now; // prețul live pe perechea ta, pentru cumpărarea de azi
-    C.lbl = C.coin + '/' + q + ' · ' + (hd.kind === 'scurt' ? 'termen scurt' : 'termen lung') + ' · ';
     if (hd.kind === 'scurt') {
       C.valid = clamp(Math.round(hd.days / 3), 3, 10); C.timeStop = clamp(hd.days, 3, 90);
-      const opts = { D: S.tfs['1d'], Wk: S.tfs['1w'] || null, price: P0, levels: R.levels, phase: ph.phase, sD: ph.sD, amount, capital: st.capital, riskPct: fin(st.riskPct) ? st.riskPct : 1, fee: fin(st.feePct) ? st.feePct / 100 : 0.001, minOrder: tc.minOrder, n: setNum('n'), depth: S.acc.depth, h: C.valid, timeStop: C.timeStop };
-      C.okey = ovKey(C, 'scurt'); C.Lauto = A.ladder(opts);
-      const ov = C.Lauto ? ovRead(C.okey, tc, [['stop'], ['tp1'], ['tp2']]) : null;
-      C.L = ov ? A.ladder(Object.assign({}, opts, { ov })) || C.Lauto : C.Lauto;
-      if (C.L) {
-        C.shown = C.L.orders.map((o, i) => ovOr(C.okey + 'o' + (i + 1), tc.pxOf(o.px, 'down')));
-        C.stopShown = ovOr(C.okey + 'stop', tc.pxOf(C.L.stop, 'near')); C.tp1Shown = ovOr(C.okey + 'tp1', tc.pxOf(C.L.tp1, 'near')); C.tp2Shown = ovOr(C.okey + 'tp2', tc.pxOf(C.L.tp2, 'near'));
-      }
+      C.L = A.ladder({ D: S.tfs['1d'], Wk: S.tfs['1w'] || null, price: P0, levels: R.levels, phase: ph.phase, sD: ph.sD, amount, capital: st.capital, riskPct: fin(st.riskPct) ? st.riskPct : 1, fee: fin(st.feePct) ? st.feePct / 100 : 0.001, minOrder: tc.minOrder, n: setNum('n'), depth: S.acc.depth, h: C.valid, timeStop: C.timeStop });
     } else {
       C.weeks = S.acc.weeks === 'auto' || !fin(setNum('weeks')) ? autoWeeks(hd.days) : setNum('weeks');
-      const opts = { D: S.tfs['1d'], Wk: S.tfs['1w'], price: P0, levels: R.levels, phase: ph.phase, sD: ph.sD, amount, weeks: C.weeks, reservePct: setNum('reserve'), fngValue: ext && ext.fng ? ext.fng.value : null, now: H.nowS ? H.nowS() : Date.now(), minOrder: tc.minOrder, n: setNum('n'), depth: S.acc.depth };
-      C.okey = ovKey(C, 'lung'); C.Pauto = A.dcaPlan(opts);
-      const ov = C.Pauto ? ovRead(C.okey, tc, [['week', true]]) : null;
-      C.P = ov ? A.dcaPlan(Object.assign({}, opts, { ov })) || C.Pauto : C.Pauto;
-      if (C.P) C.shown = C.P.reserve.map((o, i) => ovOr(C.okey + 'o' + (i + 1), tc.pxOf(o.px, 'down')));
+      C.P = A.dcaPlan({ D: S.tfs['1d'], Wk: S.tfs['1w'], price: P0, levels: R.levels, phase: ph.phase, sD: ph.sD, amount, weeks: C.weeks, reservePct: setNum('reserve'), fngValue: ext && ext.fng ? ext.fng.value : null, now: H.nowS ? H.nowS() : Date.now(), minOrder: tc.minOrder, n: setNum('n'), depth: S.acc.depth });
     }
     C.ath = athOf(R, ph, ext, tc);
     const tg = setNum('target');
     if (fin(tg) && tg > 0) { C.tg = tg; C.T = TG.analyze({ D: S.tfs['1d'], Wk: S.tfs['1w'] || null, price: C.now, target: tg, days: hd.days }); }
-    if (C.T && !C.T.below && C.T.sell && C.T.sell.length) {
-      // treptele de vânzare: ultima e chiar ținta ta; pe celelalte le poți schimba (șansa se recalculează pe aceleași drumuri)
-      C.tkey = ovKey(C, 'tinta');
-      const nS = C.T.sell.length;
-      C.sell = C.T.sell.map((x, i) => {
-        const last = i === nS - 1, auto = last ? roundPx(C, C.tg) : roundPx(C, C.now * x.mult), key = last ? null : C.tkey + 's' + (i + 1), man = !!key && OV.is(key), px = man ? S.ov[key].v : auto;
-        return { w: x.w, auto, px, key, man, p: man ? (C.T.fair ? TG.pTouch(C.T.fair, px / C.now) : null) : x.p };
-      });
-    }
     return C;
-  }
-  /* valorile scrise de tine pentru planul de acum: prețurile sunt pe perechea ta, iar calculul se face pe perechea analizată */
-  const ovKey = (C, kind) => 'plan.' + C.coin + '/' + C.q + '.' + kind + '.';
-  function ovRead(base, tc, names) {
-    const o = { px: [] };
-    let any = false;
-    for (let i = 0; i < 8; i++) { const k = base + 'o' + (i + 1); if (OV.is(k)) { o.px[i] = tc.inv(S.ov[k].v); any = true; } }
-    for (const [nm, isMoney] of names) { const k = base + nm; if (OV.is(k)) { o[nm] = isMoney ? S.ov[k].v : tc.inv(S.ov[k].v); any = true; } }
-    return any ? o : null;
-  }
-  /* verificările pentru un preț de cumpărare scris de tine */
-  function buyCheck(C, v) {
-    const tc = C.tc;
-    if (fin(C.live) && v >= C.live * 0.999) return 'E peste prețul de acum (' + tc.fmt(C.live) + '): un ordin Limit de cumpărare peste preț se execută imediat, la prețul pieței.';
-    if (tc.minBuy && v < tc.minBuy) return 'Binance nu primește acum un ordin de cumpărare atât de jos (cel mai jos: ' + tc.fmt(tc.minBuy) + '). Îl poți pune când prețul se apropie.';
-    return '';
-  }
-  function sellCheck(C, v) {
-    const tc = C.tc;
-    if (fin(C.live) && v <= C.live * 1.001) return 'E sub prețul de acum (' + tc.fmt(C.live) + '): un ordin Limit de vânzare sub preț se execută imediat.';
-    if (tc.maxSell && v > tc.maxSell) return 'Binance nu primește acum o vânzare atât de sus (cel mult ' + tc.fmt(tc.maxSell) + '). O pui când prețul se apropie.';
-    return '';
-  }
-  /* de unde vin șansele: din istoric (perioade) sau, pe perioade lungi, din drumuri simulate */
-  const indepTxt = (n) => (n === 0 ? 'nicio perioadă separată completă' : n === 1 ? 'o singură perioadă separată' : fin(n) ? CE.nDe(n, 'perioade separate') : 'puține perioade separate');
-  const yrsTxt = (y) => (!fin(y) ? 'ultimele luni' : y >= 1.9 ? 'ultimii circa 2 ani' : y >= 1 ? 'ultimii ' + fmtNum(y, 1) + ' ani' : 'ultimele ' + CE.nDe(Math.max(4, Math.round(y * 12)), 'luni'));
-  function chanceNote(dd, hTxt, coin) {
-    if (!dd || !dd.useD) return 'Istoricul e prea scurt pentru a calcula șansele: ordinele sunt la distanțe fixe, măsurate în ATR (mișcarea obișnuită într-o zi).';
-    if (dd.sim) return '„Șansa” = în câte din ' + CE.nDe(dd.n, 'drumuri') + ' posibile coboară prețul până la acel ordin în ' + hTxt + '. Drumurile sunt făcute din mișcările zilnice reale ale ' + coin + ' din ' + yrsTxt(dd.years) + ', amestecate în bucăți, fără să ghicesc direcția pieței. Pentru o perioadă atât de lungă, istoricul are doar ' + indepTxt(dd.indep) + ', prea puține ca să număr direct. Nicio șansă nu e sigură: de aceea scriu „peste 95%”, nu 100%.';
-    return '„Șansa” = cât de des a coborât prețul până la acel ordin în ' + hTxt + ', în ' + CE.nDe(dd.n, 'perioade') + ' din istoricul ' + coin + ' ' + distTxt(dd) + '. Perioadele se suprapun; fără suprapunere ar fi ' + indepTxt(dd.indep) + '.';
-  }
-  const fillTxt = (dd, x) => (dd && dd.sim ? 'În drumurile simulate, se execută în medie cam ' : 'Istoric, s-ar fi executat în medie cam ') + '<b>' + esc(pcp(x)) + '</b>';
-  function simpleHint() {
-    return '<p class="small mute simple-only">Vezi doar ce ai de făcut și de ce. Calculele din spate și testul pe istoric sunt în <button type="button" class="linkbtn" data-uimode="expert">modul expert</button>.</p>';
   }
   /* maximul istoric: din lumânările Binance; dacă pe toate bursele (CoinGecko) a fost mai sus, acela */
   function athOf(R, ph, ext, tc) {
@@ -4566,41 +3906,37 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function phaseHtml(R, ph, ext) {
     const fp = (x) => fmtPrice(x, ph.price);
     let h = '<div class="sec"><h2>Unde e piața acum (' + esc(R.baseCoin) + ')</h2><div class="status ' + esc(ph.info.tone) + '"><h3>' + esc(ph.info.name) + '</h3><p>' + esc(ph.info.text) + '</p></div>';
-    h += '<div class="kv">' + kv('Față de maximul de pe Binance', fin(ph.dd) ? fmtPct(ph.dd * 100, 0) : '—') + kv('Trend pe 1 zi', sc(ph.sD)) + kv('Trend pe 1 săptămână', fin(ph.sW) ? sc(ph.sW) : 'lipsește') +
+    h += '<div class="kv">' + kv('Față de maximul din istoric', fin(ph.dd) ? fmtPct(ph.dd * 100, 0) : '—') + kv('Trend pe 1 zi', sc(ph.sD)) + kv('Trend pe 1 săptămână', fin(ph.sW) ? sc(ph.sW) : 'lipsește') +
       (ext && ext.fng ? kv('Sentiment', fmtNum(ext.fng.value, 0) + ' · ' + ext.fng.label, 'txt') : '') + '</div>';
     if (fin(ph.dd)) h += '<p class="small mute">Maximul: ' + esc(fp(ph.hi)) + ', în ' + esc(fmtDate(ph.hiT, false)) + ' (din istoricul de pe Binance).</p>';
-    h += '<div class="xp"><h3 style="margin-top:12px">Semne că vânzătorii obosesc: ' + ph.cnt + ' din ' + ph.sig.length + '</h3><ul class="checks">' +
+    h += '<h3 style="margin-top:12px">Semne că vânzătorii obosesc: ' + ph.cnt + ' din ' + ph.sig.length + '</h3><ul class="checks">' +
       ph.sig.map((s) => '<li>' + icon(s.ok) + '<div><div class="t">' + esc(s.name) + '</div>' + (s.val ? '<div class="v">' + esc(s.val) + '</div>' : '') + '</div></li>').join('') + '</ul>';
-    h += '<p class="small">Cu 3 sau mai multe semne, căderea e „avansată”. Semnele cresc șansele unui minim apropiat, dar nu-l garantează: în crize lungi, aceleași semne apar de mai multe ori.</p></div>';
+    h += '<p class="small">Cu 3 sau mai multe semne, căderea e „avansată”. Semnele cresc șansele unui minim apropiat, dar nu-l garantează: în crize lungi, aceleași semne apar de mai multe ori.</p>';
     return h + more('acumulare', 'Cum funcționează acumularea') + '</div>';
   }
 
   const ordTxt = (n) => (n === 1 ? 'un singur ordin' : CE.nDe(n, 'ordine'));
   const distTxt = (dd) => (dd.fallback || dd.down === null ? 'din tot istoricul' + (dd.fallback ? ' (zilele asemănătoare cu azi au fost prea puține)' : '') : dd.down ? 'care au început cu trend descendent pe 1 zi, ca acum' : 'care au început fără trend descendent pe 1 zi, ca acum');
-  /* autoList = aceleași ordine, calculate complet automat (pentru „automat: …” lângă valoarea ta) */
-  function orderRows(list, C, autoList, digits) {
-    const { tc, R, q } = C;
+  function orderRows(list, tc, R, q, digits) {
     return list.map((o, i) => {
-      const key = C.okey + 'o' + (i + 1), man = OV.is(key), auto = autoList && autoList[i] ? tc.pxOf(autoList[i].px, 'down') : null;
-      const px = C.shown ? C.shown[i] : tc.pxOf(o.px, 'down'), qn = tc.qtyOf(o.amt, px), low = !man && tc.minBuy && px < tc.minBuy;
-      const f = OV.field(key, man ? auto : px, { label: C.lbl + 'ordinul ' + (i + 1) + ' de cumpărare: prețul', fmt: tc.fmt, check: (v) => buyCheck(C, v), after: ' <span class="small dist">(−' + esc(pc(o.dist, digits)) + ')</span>' });
-      return '<tr><td><b>' + (i + 1) + '. la</b> ' + f + (man ? '' : '<br>') + '<span class="small mute">' + esc(o.why) + '</span>' +
+      const px = tc.pxOf(o.px, 'down'), qn = tc.qtyOf(o.amt, px), low = tc.minBuy && px < tc.minBuy;
+      return '<tr><td><b>' + (i + 1) + '. la ' + esc(tc.fmt(px)) + '</b> <span class="small">(−' + esc(pc(o.dist, digits)) + ')</span><br><span class="small mute">' + esc(o.why) + '</span>' +
         (low ? '<br><span class="small lwarn2">Binance nu acceptă acum un ordin de cumpărare atât de jos (cel mai jos: ' + esc(tc.fmt(tc.minBuy)) + '). Îl pui când prețul se apropie.</span>' : '') + '</td>' +
-        '<td class="n">' + esc(o.amt !== null ? money(o.amt, q) : pc(o.w)) + (qn !== null ? '<br><span class="small mute">' + esc(tc.fq(qn) + ' ' + R.baseCoin) + '</span>' : '') + '</td><td class="n">' + esc(pcp(o.p)) + '</td></tr>';
+        '<td class="n">' + esc(o.amt !== null ? money(o.amt, q) : pc(o.w)) + (qn !== null ? '<br><span class="small mute">' + esc(tc.fq(qn) + ' ' + R.baseCoin) + '</span>' : '') + '</td><td class="n">' + esc(fin(o.p) ? pc(o.p) : '—') + '</td></tr>';
     }).join('');
   }
 
   /* prețul mediu după câte ordine se execută, din prețurile rotunjite pe care le scrii în Binance */
-  function scenR(list, tc, P0, shown) {
+  function scenR(list, tc, P0) {
     const base = tc.pxOf(P0, 'near') || P0;
     let inv = 0, qn = 0;
-    return list.map((o, i) => { const px = shown ? shown[i] : tc.pxOf(o.px, 'down'); inv += o.w; qn += o.w / px; return { m: i + 1, w: inv, avg: inv / qn, drop: 1 - inv / qn / base }; });
+    return list.map((o, i) => { const px = tc.pxOf(o.px, 'down'); inv += o.w; qn += o.w / px; return { m: i + 1, w: inv, avg: inv / qn, drop: 1 - inv / qn / base }; });
   }
   /* ---------- ce să faci acum ---------- */
   function commonNotes(C) {
     const w = [], why = [], ci = C.ext && C.ext.coinInfo, st = C.st, R = C.R, T = C.T;
     if (T && !T.below && fin(T.pTouch)) {
-      why.push('Ținta ta (' + C.tc.fmt(C.tg) + ') e „' + T.verdict.label.toLowerCase() + '”: ' + pcp(T.pTouch) + ' șanse s-o atingă în ' + C.hd.txt + '.');
+      why.push('Ținta ta (' + C.tc.fmt(C.tg) + ') e „' + T.verdict.label.toLowerCase() + '”: ' + pc(T.pTouch) + ' șanse s-o atingă în ' + C.hd.txt + '.');
       if (T.pTouch < 0.05) w.push('Ținta ta are șanse foarte mici în ' + C.hd.txt + '. Pentru prima vânzare, ia în calcul o țintă mai mică (vezi „Ținta ta”) sau un timp mai lung.');
     }
     if (ci && fin(ci.fdv) && fin(ci.mcap) && ci.mcap > 0 && ci.fdv / ci.mcap >= 1.5) w.push('Atenție la deblocări: doar cam ' + pc(ci.mcap / ci.fdv) + ' din monedele ' + C.coin + ' sunt în circulație. Restul intră treptat pe piață și de obicei apasă prețul.');
@@ -4628,12 +3964,12 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     steps.push(P.thisWeek !== null ? 'Azi cumperi ' + b(money(P.thisWeek, q)) + ' de ' + esc(coin) + ' (tranșa din săptămâna 1' + (Math.abs(P.f - 1) > 0.04 ? ', ' + (P.f > 1 ? 'mărită' : 'micșorată') + ' de factorul ' + esc(fmtNum(P.f, 2)) : '') + '), cu ordin Market sau Limit la prețul de acum (≈ ' + b(tc.fmt(roundPx(C, C.live))) + ').' : 'Scrie sus suma pe care o investești ca să-ți spun exact cât cumperi azi.');
     if (resN) {
       const f = P.reserve[0], l = P.reserve[resN - 1];
-      steps.push('Pui rezerva' + (P.amount !== null ? ' (' + esc(money(P.amount * P.r, q)) + ')' : '') + ' în ' + esc(ordTxt(resN)) + ' Limit de cumpărare, între ' + b(tc.fmt(C.shown[0])) + ' (−' + esc(pc(f.dist)) + ') și ' + b(tc.fmt(C.shown[resN - 1])) + ' (−' + esc(pc(l.dist)) + '). Prețurile și sumele exacte sunt în tabelul „Rezerva”.' + (fin(P.rExpFill) ? ' ' + (P.rDist && P.rDist.sim ? 'În drumurile simulate se execută' : 'Istoric, s-ar fi executat') + ' cam ' + esc(pcp(P.rExpFill)) + ' din ea.' : ''));
+      steps.push('Pui rezerva' + (P.amount !== null ? ' (' + esc(money(P.amount * P.r, q)) + ')' : '') + ' în ' + esc(ordTxt(resN)) + ' Limit de cumpărare, între ' + b(tc.fmt(tc.pxOf(f.px, 'down'))) + ' (−' + esc(pc(f.dist)) + ') și ' + b(tc.fmt(tc.pxOf(l.px, 'down'))) + ' (−' + esc(pc(l.dist)) + '). Prețurile și sumele exacte sunt în tabelul „Rezerva”.' + (fin(P.rExpFill) ? ' Istoric, s-ar fi executat cam ' + esc(pc(P.rExpFill)) + ' din ea.' : ''));
     }
     steps.push('Apoi, o dată pe săptămână' + (last ? ' până pe ' + esc(fmtDate(last, false)) : '') + ', deschizi aplicația și cumperi suma din „Săptămâna aceasta”. Când prețul e jos, suma crește; când e scump, scade.');
-    if (T && !T.below && C.sell && C.sell.length) {
-      const SL = C.sell, L0 = SL.map((x) => b(tc.fmt(x.px)));
-      const how = SL.length === 1 ? 'toate monedele la ' + L0[0] : SL.length === 2 ? esc(pc(SL[0].w)) + ' din monede la ' + L0[0] + ' și restul la ' + L0[1] : esc(pc(SL[0].w)) + ' din monede la ' + L0[0] + ', încă ' + esc(pc(SL[1].w)) + ' la ' + L0[1] + ' și restul (' + esc(pc(SL[2].w)) + ') la ' + L0[2];
+    if (T && !T.below && T.sell && T.sell.length) {
+      const L0 = T.sell.map((x, i) => b(tc.fmt(i === T.sell.length - 1 ? roundPx(C, C.tg) : roundPx(C, C.now * x.mult))));
+      const how = T.sell.length === 1 ? 'toate monedele la ' + L0[0] : T.sell.length === 2 ? esc(pc(T.sell[0].w)) + ' din monede la ' + L0[0] + ' și restul la ' + L0[1] : esc(pc(T.sell[0].w)) + ' din monede la ' + L0[0] + ', încă ' + esc(pc(T.sell[1].w)) + ' la ' + L0[1] + ' și restul (' + esc(pc(T.sell[2].w)) + ') la ' + L0[2];
       steps.push('Ca să vinzi, pui ordine Limit de vânzare spre ținta ta: ' + how + '. Detaliile sunt la „Ținta ta”.');
     }
     else if (!T) steps.push('Scrie sus ținta ta (prețul la care crezi că ajunge) ca să-ți fac și planul de vânzare.');
@@ -4663,10 +3999,9 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     } else if (L) {
       const N = L.orders.length, f = L.orders[0], l = L.orders[N - 1];
       if (tone === 'neg') steps.push('Cel mai sigur: nu cumperi acum și verifici din nou peste câteva zile. Dacă totuși cumperi, urmează pașii de mai jos.');
-      const hiPx = Math.max(...C.shown), loPx = Math.min(...C.shown);
-      steps.push('Pui ' + esc(ordTxt(N)) + ' Limit de cumpărare' + (L.amount !== null ? ' (în total ' + esc(money(L.amount, q)) + ')' : '') + ', între ' + b(tc.fmt(hiPx)) + ' și ' + b(tc.fmt(loPx)) + '. Prețurile exacte sunt în tabelul de mai jos.' + (fin(L.expFill) ? ' ' + (L.dist && L.dist.sim ? 'În drumurile simulate se execută' : 'Istoric, s-ar fi executat') + ' cam ' + esc(pcp(L.expFill)) + ' din sumă în ' + esc(CE.nDe(L.validDays, 'zile')) + '.' : ''));
-      steps.push('Când se execută primul ordin, pui stopul comun la ' + b(tc.fmt(C.stopShown)) + (L.lossAll !== null ? ' (pierdere maximă ' + esc(money(L.lossAll, q)) + ', dacă se execută tot)' : '') + '.');
-      steps.push('Vinzi jumătate la ' + b(tc.fmt(C.tp1Shown)) + ' și restul la ' + b(tc.fmt(C.tp2Shown)) + '. După prima vânzare, muți stopul la prețul mediu.');
+      steps.push('Pui ' + esc(ordTxt(N)) + ' Limit de cumpărare' + (L.amount !== null ? ' (în total ' + esc(money(L.amount, q)) + ')' : '') + ', între ' + b(tc.fmt(tc.pxOf(f.px, 'down'))) + ' și ' + b(tc.fmt(tc.pxOf(l.px, 'down'))) + '. Prețurile exacte sunt în tabelul de mai jos.' + (fin(L.expFill) ? ' Istoric, s-ar fi executat cam ' + esc(pc(L.expFill)) + ' din sumă în ' + esc(CE.nDe(L.validDays, 'zile')) + '.' : ''));
+      steps.push('Când se execută primul ordin, pui stopul comun la ' + b(tc.fmt(tc.pxOf(L.stop, 'near'))) + (L.lossAll !== null ? ' (pierdere maximă ' + esc(money(L.lossAll, q)) + ', dacă se execută tot)' : '') + '.');
+      steps.push('Vinzi jumătate la ' + b(tc.fmt(tc.pxOf(L.tp1, 'near'))) + ' și restul la ' + b(tc.fmt(tc.pxOf(L.tp2, 'near'))) + '. După prima vânzare, muți stopul la prețul mediu.');
       steps.push('Dacă în ' + esc(CE.nDe(L.validDays, 'zile')) + ' nu se execută nimic, anulezi ordinele și refaci planul. Ieși cel târziu după ' + esc(CE.nDe(L.timeStopDays, 'zile')) + '.');
     }
     if (st) why.push('Semnalul din „Analiză”: ' + st.title + '.' + (st.text ? ' ' + st.text : ''));
@@ -4700,29 +4035,24 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     h += '<p>' + esc(intro) + '</p>';
     if (!fin(T.pTouch)) return h + '<p class="mute">Moneda are prea puțin istoric (sub 60 de zile) ca să calculez șansele.</p></div>';
     const v = T.verdict;
-    h += '<div class="status ' + v.tone + '"><h3>' + esc(v.label + ': ' + pcp(T.pTouch) + ' șanse s-o atingă în ' + hd.txt) + '</h3><p>' + esc('Pe ' + CE.nDe(T.paths, 'drumuri') + ' posibile de ' + hd.txt + ', prețul atinge ' + tc.fmt(C.tg) + ' măcar o dată în ' + pcp(T.pTouch) + ' din ele (' + TG.odds(T.pTouch, T.paths) + '). Calculul nu ghicește direcția: e o piață corectă, în care câștigul mediu e zero.') + '</p></div>';
-    h += '<div class="kv">' + kv('S-o atingă măcar o dată', pcp(T.pTouch)) + kv('Să fie peste ea la final', pcp(T.pEnd)) + kv('Să scadă la jumătate pe drum', pcp(T.pHalf), 'stop') +
+    h += '<div class="status ' + v.tone + '"><h3>' + esc(v.label + ': ' + pc(T.pTouch) + ' șanse s-o atingă în ' + hd.txt) + '</h3><p>' + esc('Pe ' + CE.nDe(T.paths, 'drumuri') + ' posibile de ' + hd.txt + ', prețul atinge ' + tc.fmt(C.tg) + ' măcar o dată în ' + pc(T.pTouch) + ' din ele (' + TG.odds(T.pTouch, T.paths) + '). Calculul nu ghicește direcția: e o piață corectă, în care câștigul mediu e zero.') + '</p></div>';
+    h += '<div class="kv">' + kv('S-o atingă măcar o dată', pc(T.pTouch)) + kv('Să fie peste ea la final', pc(T.pEnd)) + kv('Să scadă la jumătate pe drum', pc(T.pHalf), 'stop') +
       kv('Atins în jumătate din cazuri', tc.fmt(roundPx(C, C.now * T.lvl50)) + ' (' + up(T.lvl50) + ')') + '</div>';
     const lines = [], H0 = T.hist;
     if (H0 && H0.n >= 20) lines.push('În istoricul ' + coin + ' de pe Binance (' + CE.nDe(H0.n, 'perioade') + ' de câte ' + CE.nDe(H0.w, H0.unit) + ', din ' + fmtDate(H0.from, false) + '), prețul a urcat cu cel puțin ' + upN(T.mult) + ' în ' + pc(H0.p) + ' din ele. Cea mai mare creștere într-o astfel de perioadă: ' + up(H0.best) + '. Tot în ' + pc(H0.pDown) + ' din ele a scăzut, la un moment dat, la jumătate. Perioadele se suprapun și includ piețe diferite de cea de acum.');
     else lines.push('Moneda are prea puțin istoric pe Binance ca să verific perioade de ' + hd.txt + (H0 && H0.n ? ' (doar ' + CE.nDe(H0.n, 'perioade') + ')' : '') + '.');
     const med = T.endQ[1], medTxt = T.days >= 365 ? fmtPct((Math.pow(med, 365 / T.days) - 1) * 100, 0) + ' pe an' : fmtPct((med - 1) * 100, 0) + ' în ' + hd.txt;
-    const xpl = [];
-    xpl.push('Dacă moneda ar continua cum a făcut în ultimii ~2 ani (în medie ' + fmtPct(T.M.trendYear * 100, 0) + ' pe an), șansa ar fi ' + pcp(T.pTouchTrend) + '. Cifra principală e mai prudentă: într-o piață corectă, o monedă atât de agitată are de obicei un drum tipic în coborâre (aici ' + medTxt + '), iar doar câteva drumuri urcă mult. Tendința trecută nu se repetă neapărat.');
-    xpl.push(T.t50 !== null && T.t50 <= 10 ? 'Ca șansa să ajungă la 50%, ar trebui să ții moneda cam ' + yearsTxt(T.t50) + '.' : 'Oricât ai aștepta, într-o piață corectă șansa ca prețul să ajungă vreodată la ținta ta nu trece de cam ' + pc(T.ever) + ' (1 din ' + fmtNum(T.mult, 1) + '). Regula: pentru o țintă de N ori prețul de acum, cam 1 din N.');
+    lines.push('Dacă moneda ar continua cum a făcut în ultimii ~2 ani (în medie ' + fmtPct(T.M.trendYear * 100, 0) + ' pe an), șansa ar fi ' + pc(T.pTouchTrend) + '. Cifra principală e mai prudentă: într-o piață corectă, o monedă atât de agitată are de obicei un drum tipic în coborâre (aici ' + medTxt + '), iar doar câteva drumuri urcă mult. Tendința trecută nu se repetă neapărat.');
+    lines.push(T.t50 !== null && T.t50 <= 10 ? 'Ca șansa să ajungă la 50%, ar trebui să ții moneda cam ' + yearsTxt(T.t50) + '.' : 'Oricât ai aștepta, într-o piață corectă șansa ca prețul să ajungă vreodată la ținta ta nu trece de cam ' + pc(T.ever) + ' (1 din ' + fmtNum(T.mult, 1) + '). Regula: pentru o țintă de N ori prețul de acum, cam 1 din N.');
     if (T.pTouch < 0.15) lines.push('O țintă intermediară mai realistă pentru ' + hd.txt + ': ' + tc.fmt(roundPx(C, C.now * T.lvl50)) + ' (atinsă în jumătate din cazuri) sau ' + tc.fmt(roundPx(C, C.now * T.lvl25)) + ' (în 1 din 4 cazuri).');
-    h += lines.map((t) => '<p class="small">' + esc(t) + '</p>').join('') + xpl.map((t) => '<p class="small xp">' + esc(t) + '</p>').join('');
+    h += lines.map((t) => '<p class="small">' + esc(t) + '</p>').join('');
     h += '<h3 style="margin-top:12px">Cum vinzi spre țintă</h3><p class="small">Nu aștepta totul la țintă. Vinzi în trepte: iei o parte din profit chiar dacă prețul nu ajunge până sus.</p>';
-    h += OV.resetBtn(C.tkey, 'la treptele de vânzare');
     h += '<div class="scroll"><table class="orders sell"><thead><tr><th>Ordin Limit de vânzare</th><th class="n">Din monedele tale</th><th class="n">Șansa în ' + esc(hd.txt) + '</th></tr></thead><tbody>' +
-      (C.sell || []).map((x, i) => {
-        const high = !x.man && tc.maxSell && x.px > tc.maxSell;
-        const upT = ' <span class="small dist">(' + esc(up(x.px / C.now)) + ')</span>';
-        const f = x.key ? OV.field(x.key, x.auto, { label: C.coin + '/' + C.q + ' · ținta ta · treapta ' + (i + 1) + ' de vânzare: prețul', fmt: tc.fmt, check: (v) => sellCheck(C, v), after: upT }) : '<b>' + esc(tc.fmt(x.px)) + '</b>' + upT + '<br><span class="small mute">ținta ta</span>';
-        return '<tr><td><b>' + (i + 1) + '. la</b> ' + f + (high ? '<br><span class="small lwarn2">Binance nu acceptă acum o vânzare atât de sus (cel mult ' + esc(tc.fmt(tc.maxSell)) + '). O pui când prețul se apropie.</span>' : '') + '</td><td class="n">' + esc(pc(x.w)) + '</td><td class="n">' + esc(pcp(x.p)) + '</td></tr>';
+      T.sell.map((x, i) => {
+        const px = i === T.sell.length - 1 ? roundPx(C, C.tg) : roundPx(C, C.now * x.mult), high = tc.maxSell && px > tc.maxSell;
+        return '<tr><td><b>' + (i + 1) + '. la ' + esc(tc.fmt(px)) + '</b> <span class="small">(' + esc(up(x.mult)) + ')</span>' + (high ? '<br><span class="small lwarn2">Binance nu acceptă acum o vânzare atât de sus (cel mult ' + esc(tc.fmt(tc.maxSell)) + '). O pui când prețul se apropie.</span>' : '') + '</td><td class="n">' + esc(pc(x.w)) + '</td><td class="n">' + esc(pc(x.p)) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
-    h += '<p class="small mute">Prețurile subliniate le poți schimba: atinge-le. Ultima treaptă e ținta ta (o schimbi sus, în formular).</p>';
-    h += '<details class="why xp"><summary>Cum am calculat șansele</summary><p><b>Drumurile posibile.</b> ' + esc('Am luat mișcările zilnice reale ale ' + coin + ' din ultimele ' + CE.nDe(T.M.n, 'zile') + ' (cu tot cu zilele de panică și de euforie), le-am tăiat în bucăți de câte 20 de zile și le-am pus cap la cap la întâmplare, de ' + CE.nDe(T.paths, 'ori') + ', pentru o perioadă de ' + hd.txt + '. Bucățile păstrează cât de agitată e moneda și cât de des face salturi sau căderi mari.') + '</p>' +
+    h += '<details class="why"><summary>Cum am calculat șansele</summary><p><b>Drumurile posibile.</b> ' + esc('Am luat mișcările zilnice reale ale ' + coin + ' din ultimele ' + CE.nDe(T.M.n, 'zile') + ' (cu tot cu zilele de panică și de euforie), le-am tăiat în bucăți de câte 20 de zile și le-am pus cap la cap la întâmplare, de ' + CE.nDe(T.paths, 'ori') + ', pentru o perioadă de ' + hd.txt + '. Bucățile păstrează cât de agitată e moneda și cât de des face salturi sau căderi mari.') + '</p>' +
       '<p><b>Fără să ghicim direcția.</b> ' + esc('Am scos tendința: pe aceste drumuri, câștigul mediu e zero, ca într-o piață corectă (așa calculează și bursele de opțiuni). Cât se mișcă moneda într-un an, de obicei (volatilitatea): ±' + pc(T.M.sdYear) + '.') + '</p>' +
       '<p><b>Șansa</b> = în câte drumuri prețul atinge ținta măcar o dată. Contează și maximul zilei, pentru că acolo se execută un ordin Limit de vânzare.</p>' +
       '<p><b>Limitele.</b> E un calcul statistic, nu o prognoză. Știrile, deblocările de monede, un hack sau un ciclu nou al pieței pot schimba totul. Folosește-l ca să-ți potrivești așteptările și treptele de vânzare.</p></details>';
@@ -4732,8 +4062,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function shortHtml(C) {
     const { R, ph, q, st, P0, tc, L } = C, fp = (x) => fmtPrice(x, P0);
     if (!L) return '<div class="sec"><h2>Planul pe termen scurt</h2><p class="mute">Nu pot calcula volatilitatea (ATR) pe 1 zi.</p></div>';
-    const N = L.orders.length, dd = L.dist, sc = scenR(L.orders, tc, P0, C.shown), La = C.Lauto || L, kk = C.okey;
-    let h = '<div class="sec"><h2>Planul pe termen scurt: ' + ordTxt(N) + ' limită, cu stop</h2>' + OV.resetBtn(kk, 'în acest plan');
+    const N = L.orders.length, dd = L.dist, sc = scenR(L.orders, tc, P0);
+    let h = '<div class="sec"><h2>Planul pe termen scurt: ' + ordTxt(N) + ' limită, cu stop</h2>';
     h += '<p>Pui ' + ordTxt(N) + ' de cumpărare (Limit) sub prețul de acum.' + (N > 1 ? ' Cele de sus au șanse mari să se execute; cele de jos prind căderile mai mari, la prețuri mai bune, și au sume mai mari.' : '') + ' Stopul e comun: dacă prețul îl atinge, ieși, pentru că revenirea nu s-a confirmat.</p>';
     if (ph.phase === 'none' || ph.phase === 'pullback' || ph.phase === 'recovery') h += '<p class="small">Piața nu e acum într-o cădere. Pentru o cumpărare pe termen scurt, regula din „Analiză” (retragere + semnal de reluare) e mai potrivită; planul de mai jos rămâne valabil pentru cumpărări la scădere.</p>';
     const riskTxt = L.budget !== null ? 'Riscul tău pe tranzacție e ' + fmtNum(st.riskPct, 1) + '% din capital' + (L.riskMul < 1 ? ', iar în această fază folosesc ' + (L.riskMul === 0.5 ? 'jumătate' : fmtNum(L.riskMul * 100, 0) + '%') + ' din el, pentru că cumperi împotriva trendului' : '') + ': cel mult ' + money(L.budget, q) + ' pierdere dacă se execută tot și se atinge stopul.' : 'Pune capitalul în tab-ul „Risc” ca să calculez suma maximă potrivită pentru riscul tău.';
@@ -4745,22 +4075,18 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (L.tooSmall) h += '<p class="small lwarn2">Suma e sub minimul unui ordin pe Binance (' + esc(money(L.minOrder, q)) + '): mărește suma' + (byRisk ? ' sau riscul' : '') + '.</p>';
     else if (L.fewer) h += '<p class="small lwarn2">Pentru ' + L.nWant + ' ordine îți trebuie cel puțin ' + esc(money(L.needFor, q)) + ' (pe Binance, un ordin trebuie să valoreze cel puțin ' + esc(money(L.minOrder, q)) + '). Cu suma de acum, planul folosește ' + esc(ordTxt(N)) + ', răspândite pe toată zona.' + (byRisk ? ' Suma e limitată de risc: mărește riscul sau capitalul în „Risc”.' : '') + '</p>';
     else if (L.equal) h += '<p class="small">Ca fiecare ordin să treacă de minimul Binance (' + esc(money(L.minOrder, q)) + '), sumele sunt egale.</p>';
-    h += '<div class="scroll"><table class="orders"><thead><tr><th>Ordin Limit de cumpărare</th><th class="n">Sumă</th><th class="n">Șansa în ' + L.validDays + ' zile</th></tr></thead><tbody>' + orderRows(L.orders, C, La.orders, 1) + '</tbody></table></div>';
-    h += '<p class="small">' + esc(tc.note) + ' Prețurile subliniate le poți schimba: atinge-le și scrie prețul tău; sumele, stopul și șansele se refac în jurul lui.</p>';
-    h += '<p class="small mute">' + esc(chanceNote(dd, 'următoarele ' + CE.nDe(L.validDays, 'zile'), R.baseCoin)) + '</p>';
-    if (fin(L.expFill)) h += '<p class="small">' + fillTxt(dd, L.expFill) + ' din sumă' + (L.amount !== null ? ' (≈ ' + esc(money(L.amount * L.expFill, q)) + ')' : '') + ' în ' + L.validDays + ' zile. Un ordin la care prețul nu ajunge nu te costă nimic: doar nu cumperi.</p>';
+    h += '<div class="scroll"><table class="orders"><thead><tr><th>Ordin Limit de cumpărare</th><th class="n">Sumă</th><th class="n">Șansa în ' + L.validDays + ' zile</th></tr></thead><tbody>' + orderRows(L.orders, tc, R, q, 1) + '</tbody></table></div>';
+    h += '<p class="small">' + esc(tc.note) + '</p>';
+    h += '<p class="small mute">' + esc(dd.useD ? '„Șansa” = cât de des a coborât prețul până la acel ordin în următoarele ' + L.validDays + ' zile, în ' + CE.nDe(dd.n, 'perioade') + ' din istoricul ' + R.baseCoin + ' ' + distTxt(dd) + '.' : 'Istoricul e prea scurt pentru a calcula șansele: ordinele sunt la distanțe fixe, măsurate în ATR (mișcarea zilnică obișnuită).') + '</p>';
+    if (fin(L.expFill)) h += '<p class="small">Istoric, s-ar fi executat în medie cam <b>' + pc(L.expFill) + '</b> din sumă' + (L.amount !== null ? ' (≈ ' + esc(money(L.amount * L.expFill, q)) + ')' : '') + ' în ' + L.validDays + ' zile. Un ordin la care prețul nu ajunge nu te costă nimic: doar nu cumperi.</p>';
     if (N > 1) {
-      h += '<div class="xp"><h3 style="margin-top:12px">Dacă se execută doar o parte</h3><div class="scroll"><table class="scen"><thead><tr><th>Se execută</th><th class="n">Investit</th><th class="n">Preț mediu</th></tr></thead><tbody>' +
-        sc.map((s) => '<tr><td>' + (s.m === 1 ? 'primul ordin' : s.m === N ? 'toate cele ' + N : 'primele ' + s.m) + '</td><td class="n">' + esc(L.amount !== null ? money(L.amount * s.w, q) : pc(s.w)) + '</td><td class="n">' + esc(tc.fmt(s.avg)) + ' <span class="small mute">(−' + esc(pc(s.drop, 1)) + ')</span></td></tr>').join('') + '</tbody></table></div></div>';
+      h += '<h3 style="margin-top:12px">Dacă se execută doar o parte</h3><div class="scroll"><table class="scen"><thead><tr><th>Se execută</th><th class="n">Investit</th><th class="n">Preț mediu</th></tr></thead><tbody>' +
+        sc.map((s) => '<tr><td>' + (s.m === 1 ? 'primul ordin' : s.m === N ? 'toate cele ' + N : 'primele ' + s.m) + '</td><td class="n">' + esc(L.amount !== null ? money(L.amount * s.w, q) : pc(s.w)) + '</td><td class="n">' + esc(tc.fmt(s.avg)) + ' <span class="small mute">(−' + esc(pc(s.drop, 1)) + ')</span></td></tr>').join('') + '</tbody></table></div>';
     }
-    const avgAll = sc[sc.length - 1].avg, low = Math.min(...C.shown);
-    const fStop = OV.field(kk + 'stop', OV.is(kk + 'stop') ? tc.pxOf(La.stop, 'near') : C.stopShown, { label: C.lbl + 'stopul comun', fmt: tc.fmt, after: ' <span class="small dist">(−' + esc(pc(1 - C.stopShown / (tc.pxOf(P0, 'near') || P0), 1)) + ')</span>', check: (v) => (v >= low ? 'Stopul e peste cel mai jos ordin: dacă se execută ordinul, ieși imediat în pierdere. Pune stopul sub toate ordinele.' : v < low * 0.5 ? 'Stopul e la peste 50% sub cel mai jos ordin: pierderea maximă devine foarte mare.' : '') });
-    const fT1 = OV.field(kk + 'tp1', OV.is(kk + 'tp1') ? tc.pxOf(La.tp1, 'near') : C.tp1Shown, { label: C.lbl + 'ținta 1 (vinzi jumătate)', fmt: tc.fmt, check: (v) => (v <= avgAll ? 'Ținta 1 e sub prețul mediu (' + tc.fmt(avgAll) + '): ai vinde în pierdere.' : sellCheck(C, v)) });
-    const fT2 = OV.field(kk + 'tp2', OV.is(kk + 'tp2') ? tc.pxOf(La.tp2, 'near') : C.tp2Shown, { label: C.lbl + 'ținta 2 (restul)', fmt: tc.fmt, check: (v) => (v <= C.tp1Shown ? 'Ținta 2 ar trebui să fie peste ținta 1 (' + tc.fmt(C.tp1Shown) + ').' : sellCheck(C, v)) });
-    h += '<div class="kv">' + kvH('Stop pentru toate', fStop, 'stop') + kv('Preț mediu, dacă se execută tot', tc.fmt(avgAll)) +
-      kvH('Ținta 1: vinzi jumătate', fT1, 'tgt') + kvH('Ținta 2: restul', fT2, 'tgt') + kv('Câștig/risc la ținta 1', fmtNum(L.rr1, 2)) +
+    h += '<div class="kv">' + kv('Stop pentru toate', tc.fmt(tc.pxOf(L.stop, 'near')) + ' (−' + pc(1 - L.stop / P0, 1) + ')', 'stop') + kv('Preț mediu, dacă se execută tot', tc.fmt(sc[sc.length - 1].avg)) +
+      kv('Ținta 1: vinzi jumătate', tc.fmt(tc.pxOf(L.tp1, 'near')), 'tgt') + kv('Ținta 2: restul', tc.fmt(tc.pxOf(L.tp2, 'near')), 'tgt') + kv('Câștig/risc la ținta 1', fmtNum(L.rr1, 2)) +
       (L.lossAll !== null ? kv('Pierdere maximă (tot + stop)', money(L.lossAll, q)) : '') + '</div>';
-    h += '<details class="why xp"><summary>Cum am ales prețurile</summary>' + methodHtml(L, R, P0, 'scurt') + '<p><b>Stopul și țintele.</b> Stop: ' + esc(L.stopWhy) + '. Ținta 1: ' + esc(L.tp1Why) + '. Ținta 2: ' + esc(L.tp2Why) + '.</p></details>';
+    h += '<details class="why"><summary>Cum am ales prețurile</summary>' + methodHtml(L, R, P0, 'scurt') + '<p><b>Stopul și țintele.</b> Stop: ' + esc(L.stopWhy) + '. Ținta 1: ' + esc(L.tp1Why) + '. Ținta 2: ' + esc(L.tp2Why) + '.</p></details>';
     h += '<h3 style="margin-top:12px">Regulile planului</h3><ul class="small"><li>Ordinele stau ' + L.validDays + ' zile. Dacă nu se execută niciunul, le anulezi și refaci planul cu prețurile de atunci.</li><li>La ținta 1 vinzi jumătate și muți stopul la prețul mediu: restul nu mai poate deveni pierdere.</li><li>Dacă după ' + CE.nDe(L.timeStopDays, 'zile') + ' prețul n-a ajuns la ținta 1, ieși: revenirea nu a venit.</li><li>Nu adăuga ordine sub stop „ca să faci media”: așa se transformă o pierdere mică într-una mare.</li></ul>';
     return h + '</div>';
   }
@@ -4768,9 +4094,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function methodHtml(X, R, P0, mode) {
     const fp = (x) => fmtPrice(x, P0), dd = mode === 'scurt' ? X.dist : X.rDist, pr = X.pRange, list = mode === 'scurt' ? X.orders : X.reserve, N = list.length;
     const hTxt = mode === 'scurt' ? CE.nDe(dd.h, 'zile') : CE.nDe(Math.round(dd.h / 7), 'săptămâni'), A1 = mode === 'scurt' ? X.A : S.tfs['1d'].atr[S.tfs['1d'].lastClosed], kMax = mode === 'scurt' ? X.kMax : X.rKMax;
-    const unit = dd.sim ? 'drumuri' : 'perioade', atrTxt = 'ATR pe 1 zi = ' + fp(A1) + ' (' + pc(A1 / P0, 1) + '), adică mișcarea obișnuită într-o zi. Măsurat așa, se potrivește și când moneda devine mai liniștită sau mai agitată.';
-    let h = '<p><b>1. Cât coboară de obicei.</b> ' + esc(!dd.useD ? 'Istoricul e prea scurt, așa că distanțele sunt fixe, în ATR (' + fp(A1) + ' pe 1 zi, adică ' + pc(A1 / P0, 1) + ').' : dd.sim ? 'Pentru ' + hTxt + ', istoricul ' + R.baseCoin + ' are doar ' + indepTxt(dd.indep) + ', prea puține ca să număr direct. Așa că am făcut ' + CE.nDe(dd.n, 'drumuri') + ' posibile de câte ' + hTxt + ' din mișcările zilnice reale din ' + yrsTxt(dd.years) + ' (bucăți de câte 20 de zile, amestecate, fără tendință) și am măsurat cât de jos ajunge prețul pe fiecare, în ATR. ' + atrTxt : 'Din ' + CE.nDe(dd.n, 'perioade') + ' de câte ' + hTxt + ' din istoricul ' + R.baseCoin + ' (' + distTxt(dd) + '), programul a măsurat cât de jos a ajuns prețul, în ATR. ' + atrTxt) + '</p>';
-    h += '<p><b>2. Unde stau ordinele („' + esc(X.depthName) + '”).</b> ' + esc((dd.useD ? 'Primul ordin e acolo unde prețul a ajuns în ~' + pc(pr[0]) + ' din ' + unit + ', ultimul unde a ajuns în ~' + pc(pr[1]) + ', iar celelalte între ele, tot mai rar spre jos. ' : '') + (fin(kMax) ? 'Cel mai jos ordin nu coboară mai mult de ' + pc(kMax * A1 / P0, 0) + ' sub preț.' : '')) + '</p>';
+    let h = '<p><b>1. Cât coboară de obicei.</b> ' + esc(dd.useD ? 'Din ' + CE.nDe(dd.n, 'perioade') + ' de câte ' + hTxt + ' din istoricul ' + R.baseCoin + ' (' + distTxt(dd) + '), programul a măsurat cât de jos a ajuns prețul, în ATR. ATR pe 1 zi = ' + fp(A1) + ' (' + pc(A1 / P0, 1) + '), adică mișcarea obișnuită într-o zi. Măsurat așa, se potrivește și când moneda devine mai liniștită sau mai agitată.' : 'Istoricul e prea scurt, așa că distanțele sunt fixe, în ATR (' + fp(A1) + ' pe 1 zi, adică ' + pc(A1 / P0, 1) + ').') + '</p>';
+    h += '<p><b>2. Unde stau ordinele („' + esc(X.depthName) + '”).</b> ' + esc((dd.useD ? 'Primul ordin e acolo unde prețul a ajuns în ~' + pc(pr[0]) + ' din perioade, ultimul unde a ajuns în ~' + pc(pr[1]) + ', iar celelalte între ele, tot mai rar spre jos. ' : '') + (fin(kMax) ? 'Cel mai jos ordin nu coboară mai mult de ' + pc(kMax * A1 / P0, 0) + ' sub preț.' : '')) + '</p>';
     h += '<p><b>3. Niveluri reale.</b> Dacă aproape de un ordin e un suport (o zonă din care prețul s-a întors de mai multe ori), o medie mobilă urmărită de mulți sau un număr rotund, ordinul se mută puțin deasupra lui: mulți cumpărători așteaptă exact pe nivel și prețul se întoarce des înainte să-l atingă.</p>';
     if (N > 1) h += '<p><b>4. Sumele</b> ' + esc(X.equal ? 'sunt egale, ca fiecare ordin să treacă de minimul Binance.' : 'cresc spre ordinele de jos (de la ' + pc(list[0].w) + ' la ' + pc(list[N - 1].w) + ' din ' + (mode === 'scurt' ? 'sumă' : 'rezervă') + '), ca prețul mediu să fie mai bun dacă piața scade mai mult. Într-o cădere activă, diferența e mai mare.') + '</p>';
     h += '<p><b>' + (N > 1 ? '5' : '4') + '. Regulile Binance.</b> Prețurile sunt rotunjite la pasul de preț al perechii, cantitățile la pasul de cantitate, iar fiecare ordin trece de valoarea minimă pe ordin.</p>';
@@ -4780,26 +4105,25 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function longHtml(C) {
     const { R, q, tc, P0, P } = C, fp = (x) => fmtPrice(x, P0);
     if (!P) return '';
-    let h = '<div class="sec"><h2>Planul pe termen lung: cumpărare săptămânală + rezervă</h2>' + OV.resetBtn(C.okey, 'în acest plan');
+    let h = '<div class="sec"><h2>Planul pe termen lung: cumpărare săptămânală + rezervă</h2>';
     h += '<p>Împarți suma în ' + P.weeks + ' cumpărări săptămânale. Cumperi mai mult când prețul e jos față de media lui lungă și când piața e speriată, și mai puțin când e scump. O parte din sumă (rezerva) stă în ordine limită sub preț, pentru căderi.</p>';
     if (P.amount === null) h += '<p><b>Scrie suma sus</b> ca să-ți arăt sumele exacte.</p>';
     h += '<div class="kv">' + (P.amount !== null ? kv('Suma totală', money(P.amount, q)) + kv('Pe săptămână (bază)', money(P.base, q)) + kv('Rezervă pentru căderi', money(P.amount * P.r, q) + ' (' + pc(P.r) + ')') : kv('Rezervă pentru căderi', pc(P.r))) +
       kv('Media lungă', P.ma !== null ? fp(P.ma) : '—') + kv('Prețul față de medie', fin(P.d) ? fmtPct(P.d * 100, 0) : '—') + '</div>';
     const why = [P.pf.why, P.ff.why].filter(Boolean).join('; ');
-    const wk = C.okey + 'week', fWeek = P.thisWeekAuto !== null ? OV.field(wk, P.thisWeekAuto, { label: C.lbl + 'suma de cumpărat săptămâna aceasta', fmt: (x) => money(x, q), check: (v) => (P.amount !== null && v > P.amount ? 'E mai mult decât toată suma planului (' + money(P.amount, q) + ').' : P.minOrder && v > 0 && v < P.minOrder ? 'E sub minimul unui ordin pe Binance (' + money(P.minOrder, q) + ').' : '') }) : null;
-    h += '<div class="status ' + (P.f > 1.05 ? 'pos' : P.f < 0.95 ? 'warn' : 'flat') + '"><h3>Săptămâna aceasta: ' + (fWeek ? 'cumperi ' + fWeek : 'cumperi de ' + esc(fmtNum(P.f, 2)) + ' × suma de bază') + '</h3><p>Factor ' + esc(fmtNum(P.f, 2)) + ' × suma de bază' + (why ? ', pentru că: ' + esc(why) : '') + '. Factorul se recalculează în fiecare săptămână, când deschizi programul.' + (OV.is(wk) ? ' Suma e cea scrisă de tine.' : '') + '</p></div>';
+    h += '<div class="status ' + (P.f > 1.05 ? 'pos' : P.f < 0.95 ? 'warn' : 'flat') + '"><h3>Săptămâna aceasta: ' + (P.thisWeek !== null ? 'cumperi ' + esc(money(P.thisWeek, q)) : 'cumperi de ' + esc(fmtNum(P.f, 2)) + ' × suma de bază') + '</h3><p>Factor ' + esc(fmtNum(P.f, 2)) + ' × suma de bază' + (why ? ', pentru că: ' + esc(why) : '') + '. Factorul se recalculează în fiecare săptămână, când deschizi programul.</p></div>';
     if (P.weekTooSmall) h += '<p class="small lwarn2">Suma de săptămâna aceasta e sub minimul unui ordin pe Binance (' + esc(money(P.minOrder, q)) + '). Alege mai puține săptămâni sau o sumă mai mare.</p>';
-    h += '<details class="why xp"><summary>Cum se calculează factorul</summary><p>Prețul față de ' + esc(P.maName) + ': cu peste 30% sub medie × 1,5; sub medie × 1,25; aproape de medie × 1; peste medie × 0,75; cu peste 40% peste × 0,5. Sentimentul (Fear & Greed): frică extremă × 1,25; frică × 1,1; lăcomie × 0,9; lăcomie extremă × 0,75. Rezultatul e între 0,5 și 2. Dacă factorii sunt mari mult timp, suma se termină mai repede; la final cumperi ce a rămas.</p></details>';
+    h += '<details class="why"><summary>Cum se calculează factorul</summary><p>Prețul față de ' + esc(P.maName) + ': cu peste 30% sub medie × 1,5; sub medie × 1,25; aproape de medie × 1; peste medie × 0,75; cu peste 40% peste × 0,5. Sentimentul (Fear & Greed): frică extremă × 1,25; frică × 1,1; lăcomie × 0,9; lăcomie extremă × 0,75. Rezultatul e între 0,5 și 2. Dacă factorii sunt mari mult timp, suma se termină mai repede; la final cumperi ce a rămas.</p></details>';
     if (P.reserve.length) {
       const N = P.reserve.length, dd = P.rDist;
       h += '<h3 style="margin-top:12px">Rezerva: ' + esc(ordTxt(N)) + ' limită pentru căderi</h3>';
       if (P.rFewer) h += '<p class="small lwarn2">Pentru ' + P.nWant + ' ordine, rezerva trebuie să fie de cel puțin ' + esc(money(P.rNeedFor, q)) + ' (pe Binance, un ordin trebuie să valoreze cel puțin ' + esc(money(P.minOrder, q)) + ')' + (P.r > 0 ? ', adică o sumă totală de cel puțin ' + esc(money(P.rNeedFor / P.r, q)) : '') + '. Acum rezerva are ' + esc(ordTxt(N)) + ', răspândite pe toată zona.</p>';
       else if (P.equal) h += '<p class="small">Ca fiecare ordin să treacă de minimul Binance (' + esc(money(P.minOrder, q)) + '), sumele sunt egale.</p>';
-      h += '<div class="scroll"><table class="orders"><thead><tr><th>Ordin Limit de cumpărare</th><th class="n">Sumă</th><th class="n">Șansa în ' + P.weeks + ' săpt.</th></tr></thead><tbody>' + orderRows(P.reserve, C, C.Pauto ? C.Pauto.reserve : null, 0) + '</tbody></table></div>';
-      h += '<p class="small">' + esc(tc.note) + ' Prețurile subliniate le poți schimba: atinge-le.</p>';
-      if (fin(P.rExpFill)) h += '<p class="small">' + fillTxt(dd, P.rExpFill) + ' din rezervă în ' + esc(CE.nDe(P.weeks, 'săptămâni')) + '.' + (N > 1 ? (() => { const z = scenR(P.reserve, tc, P0, C.shown)[N - 1]; return ' Dacă se execută toate ordinele, prețul mediu al rezervei e ' + esc(tc.fmt(z.avg)) + ' (−' + esc(pc(z.drop)) + ' față de acum).'; })() : '') + '</p>';
-      h += '<p class="small mute">' + esc((dd ? chanceNote(dd, CE.nDe(P.weeks, 'săptămâni'), R.baseCoin) + ' ' : '') + 'Dacă rezerva nu se execută până la final, o investești treptat în ultimele săptămâni sau o păstrezi pentru următoarea cădere.') + '</p>';
-      h += '<details class="why xp"><summary>Cum am ales prețurile rezervei</summary>' + methodHtml(P, R, P0, 'lung') + '</details>';
+      h += '<div class="scroll"><table class="orders"><thead><tr><th>Ordin Limit de cumpărare</th><th class="n">Sumă</th><th class="n">Șansa în ' + P.weeks + ' săpt.</th></tr></thead><tbody>' + orderRows(P.reserve, tc, R, q, 0) + '</tbody></table></div>';
+      h += '<p class="small">' + esc(tc.note) + '</p>';
+      if (fin(P.rExpFill)) h += '<p class="small">Istoric, s-ar fi executat în medie cam <b>' + pc(P.rExpFill) + '</b> din rezervă în ' + esc(CE.nDe(P.weeks, 'săptămâni')) + '.' + (N > 1 ? (() => { const z = scenR(P.reserve, tc, P0)[N - 1]; return ' Dacă se execută toate ordinele, prețul mediu al rezervei e ' + esc(tc.fmt(z.avg)) + ' (−' + esc(pc(z.drop)) + ' față de acum).'; })() : '') + '</p>';
+      h += '<p class="small mute">' + esc((dd && dd.useD ? '„Șansa” = cât de des a coborât prețul până la acel ordin în ' + CE.nDe(P.weeks, 'săptămâni') + ', în ' + CE.nDe(dd.n, 'perioade') + ' din istoric ' + distTxt(dd) + '. ' : '') + 'Dacă rezerva nu se execută până la final, o investești treptat în ultimele săptămâni sau o păstrezi pentru următoarea cădere.') + '</p>';
+      h += '<details class="why"><summary>Cum am ales prețurile rezervei</summary>' + methodHtml(P, R, P0, 'lung') + '</details>';
     }
     if (P.reserveTooSmall) h += '<p class="small">Rezerva e sub minimul unui ordin pe Binance, așa că o cumperi odată cu tranșele săptămânale.</p>';
     if (P.amount !== null) {
@@ -4851,7 +4175,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
 
   /* ---------- testul pe istoric ---------- */
   function testHtml(R) {
-    return '<div class="sec xp"><h2>Ce a mers istoric pe această monedă</h2><p>Programul aplică ambele metode pe trecutul monedei, folosind doar ce se știa în fiecare zi: ordinele eșalonate (termen scurt) în zilele cu trend descendent și cumpărarea săptămânală (termen lung) față de cumpărarea totul o dată.</p>' +
+    return '<div class="sec"><h2>Ce a mers istoric pe această monedă</h2><p>Programul aplică ambele metode pe trecutul monedei, folosind doar ce se știa în fiecare zi: ordinele eșalonate (termen scurt) în zilele cu trend descendent și cumpărarea săptămânală (termen lung) față de cumpărarea totul o dată.</p>' +
       '<div class="btns"><button class="btn" id="runAcc" style="background:var(--ink);color:var(--bg)">Testează pe istoricul ' + esc(R.baseCoin) + '</button></div><div id="accBtOut"></div></div>';
   }
   async function runTest() {
@@ -4935,314 +4259,8 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (t.dataset.tgt !== undefined && t.closest('#tgtChips')) { S.acc.target = t.dataset.tgt; if (H.save) H.save(); render(true); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.id === 'planCoin') { e.preventDefault(); planGo(); } });
-  document.addEventListener('ov-change', () => { if (isOpen()) renderOut(); });
   document.addEventListener('toggle', (e) => { if (e.target && e.target.matches && e.target.matches('details.adv')) S.advOpen = e.target.open; }, true);
   window.ACCUI = { render, renderOut, onInput, fetchExtras, renderSent, isOpen, status, hold };
-})();
-
-/* settings.js — tab-ul „Setări”: cum arată aplicația, codul PIN, copia de siguranță, valorile scrise de mână,
-   sursele de date, ce știe aplicația despre tine și ștergerea tuturor datelor de pe dispozitiv. */
-(function () {
-  'use strict';
-  const CE = window.CE, S = window.APP, H = window.HELP, OV = window.OV, L = window.LOCK;
-  const { $, esc } = H;
-  const { fin, fmtDate } = CE;
-  const fresh = (step) => ({ step: step || null, kind: null, rec: null, commit: null, msg: '', err: false, busy: false });
-  let pin = fresh(), bk = { msg: '', err: false, pend: null, data: null, busy: false }, ask = null;
-  const isOpen = () => { const v = $('#v-setari'); return !!(v && !v.hidden); };
-  const btn = (id, label, ghost, extra) => '<button type="button" class="btn' + (ghost ? ' ghost' : '') + '" id="' + id + '"' + (extra || '') + '>' + esc(label) + '</button>';
-  const msgP = (m, err) => (m ? '<p class="small ' + (err ? 'lwarn2' : 'okmsg') + '" role="status">' + esc(m) + '</p>' : '');
-  const pinIn = (id, label) => '<label class="fld1">' + esc(label) + '<input id="' + id + '" class="pinin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false"></label>';
-  const two = (n) => String(n).padStart(2, '0');
-  function ago(t) {
-    const s = (Date.now() - t) / 1000;
-    if (s < 60) return 'acum câteva secunde';
-    if (s < 3600) { const m = Math.round(s / 60); return m === 1 ? 'acum un minut' : 'acum ' + CE.nDe(m, 'minute'); }
-    return fmtDate(t);
-  }
-
-  /* ---------- cum arată ---------- */
-  function modeHtml() {
-    const ex = S.prefs.mode === 'expert';
-    return '<div class="sec"><h2>Cum arată aplicația</h2><div class="seg" role="group" aria-label="Modul aplicației"><button type="button" data-uimode="simplu" aria-pressed="' + !ex + '">Simplu</button><button type="button" data-uimode="expert" aria-pressed="' + ex + '">Expert</button></div>' +
-      '<p class="small">' + (ex ? 'Expert: vezi tot, inclusiv calculele din spate, testele pe istoric și fiecare interval de timp explicat.' : 'Simplu: vezi ce ai de făcut și de ce, fără calculele din spate. Le găsești oricând în modul Expert.') + '</p></div>';
-  }
-
-  /* ---------- codul PIN ---------- */
-  const weak = (p) => /^(\d)\1{3}$/.test(p) || '01234567890'.includes(p) || '09876543210'.includes(p);
-  function recHtml() {
-    const k = pin.rec, spoken = k.replace(/-/g, '').split('').join(' ');
-    if (pin.step === 'rec') {
-      return '<p><b>' + esc(pin.kind === 'renew' ? 'Cheia ta nouă de recuperare' : 'Cheia ta de recuperare') + '</b></p><div class="reckey" role="img" aria-label="' + esc('Cheia de recuperare: ' + spoken) + '">' + esc(k) + '</div>' +
-        '<ul class="small"><li>Scrie-o pe hârtie, exact așa, și păstreaz-o acasă, într-un loc sigur.</li><li>Cu ea deschizi aplicația dacă uiți codul și deschizi copiile de siguranță.</li><li>Nu o fotografia, nu o trimite nimănui și nu o păstra în telefon sau în e-mail.</li><li>Nu are legătură cu Binance sau cu portofelele tale: e doar pentru această aplicație.</li>' + (pin.kind === 'renew' ? '<li>După ce o activezi, cheia veche nu mai merge (nici pentru copiile vechi de siguranță: fă o copie nouă).</li>' : '') + '</ul>' +
-        '<div class="btns">' + btn('recWrote', 'Am scris-o pe hârtie') + btn('pinCancel', 'Renunță', 1) + '</div>';
-    }
-    return '<p>Ca să fiu sigur că ai scris-o bine, scrie <b>grupul al treilea</b> de pe hârtie (cele 4 caractere dintre a doua și a treia liniuță).</p>' +
-      '<label class="fld1">Grupul al treilea<input id="recChk" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="6" style="max-width:200px;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace"></label>' +
-      msgP(pin.msg, pin.err) + '<div class="btns">' + btn('recCheckGo', pin.kind === 'renew' ? 'Activează cheia nouă' : 'Activează codul PIN') + btn('recBack', 'Arată din nou cheia', 1) + btn('pinCancel', 'Renunță', 1) + '</div>';
-  }
-  function pinHtml() {
-    let h = '<div class="sec" id="secPin"><h2>Cod PIN</h2>';
-    if (!L || !L.available()) return h + '<p>' + esc(H.IN_CLAUDE ? 'Codul PIN merge în aplicația de pe telefon sau de pe laptop. Aici, în Claude, pagina e doar o demonstrație.' : 'Browserul acesta nu are criptare (WebCrypto), așa că nu pot pune un cod PIN. Deschide aplicația de la adresa ei obișnuită (https).') + '</p></div>';
-    const on = L.enabled(), st = pin.step, busy = pin.busy ? ' disabled' : '';
-    if (st === 'rec' || st === 'check') return h + recHtml() + '</div>';
-    if (st === 'set') return h + '<p>Alege un cod de 4 cifre. Îl scrii de fiecare dată când deschizi aplicația. Evită 1234, 1111 sau anul nașterii.</p>' + pinIn('pinA', 'Codul nou') + pinIn('pinB', 'Încă o dată') + msgP(pin.busy ? 'Pregătesc criptarea…' : pin.msg, pin.err) + '<div class="btns">' + btn('pinSetGo', 'Mai departe', 0, busy) + btn('pinCancel', 'Renunță', 1) + '</div></div>';
-    if (st === 'change') return h + pinIn('pinC', 'Codul de acum') + pinIn('pinA', 'Codul nou') + pinIn('pinB', 'Codul nou, încă o dată') + msgP(pin.busy ? 'Verific…' : pin.msg, pin.err) + '<div class="btns">' + btn('pinChangeGo', 'Schimbă codul', 0, busy) + btn('pinCancel', 'Renunță', 1) + '</div></div>';
-    if (st === 'off') return h + '<p>Fără cod, datele rămân pe dispozitiv necriptate și oricine îți ia telefonul în mână le poate vedea.</p>' + pinIn('pinC', 'Codul de acum') + msgP(pin.busy ? 'Verific…' : pin.msg, pin.err) + '<div class="btns">' + btn('pinOffGo', 'Scoate codul', 0, busy) + btn('pinCancel', 'Renunță', 1) + '</div></div>';
-    if (st === 'renew') return h + '<p>Primești o cheie de recuperare nouă; cea veche nu mai merge. Fă asta dacă ai pierdut hârtia sau crezi că a văzut-o altcineva.</p>' + pinIn('pinC', 'Codul de acum') + msgP(pin.busy ? 'Verific…' : pin.msg, pin.err) + '<div class="btns">' + btn('pinRenewGo', 'Mai departe', 0, busy) + btn('pinCancel', 'Renunță', 1) + '</div></div>';
-    if (!on) {
-      h += '<p>Cu un cod de 4 cifre, aplicația se deschide doar cu el, iar tot ce salvează pe acest dispozitiv e criptat. Primești și o cheie de recuperare pe care o scrii pe hârtie, pentru cazul în care uiți codul.</p>';
-      return h + msgP(pin.msg, pin.err) + '<div class="btns">' + btn('pinStart', 'Pune un cod PIN') + '</div></div>';
-    }
-    const a = L.autoMin(), opt = [[0, 'imediat ce ieși din aplicație'], [1, 'după 1 minut'], [5, 'după 5 minute'], [15, 'după 15 minute'], [60, 'după o oră']];
-    h += '<p><span class="pill pos-bg">Activ</span> Aplicația se deschide doar cu codul tău, iar datele de pe acest dispozitiv sunt criptate.</p>';
-    h += '<label class="fld1">Se blochează singură<select id="autoLock">' + opt.map(([v, l]) => '<option value="' + v + '"' + (v === a ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select></label>';
-    h += '<p class="small mute">Se blochează și dacă n-o atingi ' + (a >= 5 ? CE.nDe(a, 'minute') : '5 minute') + ', chiar dacă e deschisă. După 3 coduri greșite, aștepți tot mai mult între încercări.</p>';
-    h += msgP(pin.msg, pin.err) + '<div class="btns">' + btn('lockNow', 'Blochează acum') + btn('pinChange', 'Schimbă codul', 1) + btn('pinRenew', 'Cheie de recuperare nouă', 1) + btn('pinOff', 'Scoate codul', 1) + '</div>';
-    h += '<p class="small mute">Codul de 4 cifre te apără de cine îți ia telefonul sau laptopul în mână. Nu e un seif împotriva cuiva care copiază datele și încearcă toate cele 10.000 de coduri cu un calculator; de aceea aplicația nu ține niciodată parole, chei private sau fraze seed.</p>';
-    return h + '</div>';
-  }
-  const val = (id) => { const el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
-  const say = (m, err) => { pin.msg = m; pin.err = !!err; pin.busy = false; render(); };
-  const bad = (r) => (r.wait > 0 ? 'Prea multe greșeli. Mai încearcă peste ' + Math.ceil(r.wait / 60000) + ' ' + (Math.ceil(r.wait / 60000) === 1 ? 'minut' : 'minute') + '.' : 'Codul de acum e greșit.');
-  async function pinAction(id) {
-    if (pin.busy) return;
-    if (id === 'pinStart') { pin = fresh('set'); render(); focus('pinA'); return; }
-    if (id === 'pinChange') { pin = fresh('change'); render(); focus('pinC'); return; }
-    if (id === 'pinOff') { pin = fresh('off'); render(); focus('pinC'); return; }
-    if (id === 'pinRenew') { pin = fresh('renew'); render(); focus('pinC'); return; }
-    if (id === 'pinCancel') { pin = fresh(); render(); return; }
-    if (id === 'recWrote') { pin.step = 'check'; pin.msg = ''; render(); focus('recChk'); return; }
-    if (id === 'recBack') { pin.step = 'rec'; pin.msg = ''; render(); return; }
-    if (id === 'pinSetGo') {
-      const a = val('pinA'), b = val('pinB');
-      if (!/^\d{4}$/.test(a)) return say('Codul are exact 4 cifre.', true);
-      if (a !== b) return say('Codurile nu sunt la fel. Scrie-le din nou.', true);
-      if (weak(a)) return say('Codul e prea ușor de ghicit (cifre la rând sau aceeași cifră). Alege altul.', true);
-      pin.busy = true; pin.msg = ''; render();
-      try { const r = await L.enable(a); pin = Object.assign(fresh('rec'), { kind: 'enable', rec: r.rec, commit: r.commit }); render(); } catch (e) { say('Nu am putut pregăti criptarea: ' + (e && e.message ? e.message : 'eroare'), true); }
-      return;
-    }
-    if (id === 'recCheckGo') {
-      const g = L.normRec(val('recChk')), want = pin.rec.split('-')[2];
-      if (g !== want) return say('Nu se potrivește cu grupul al treilea. Verifică ce ai scris pe hârtie (de exemplu B și 8, S și 5).', true);
-      const kind = pin.kind;
-      pin.busy = true; render();
-      try { await pin.commit(); } catch (e) { pin = fresh(); say('Nu am putut activa: ' + (e && e.message ? e.message : 'eroare'), true); return; }
-      pin = fresh();
-      say(kind === 'renew' ? 'Gata: cheia nouă de recuperare e activă; cea veche nu mai merge. Fă și o copie de siguranță nouă.' : 'Gata: codul PIN e activ și datele sunt criptate. De acum, aplicația se deschide doar cu codul.');
-      return;
-    }
-    if (id === 'pinChangeGo') {
-      const c = val('pinC'), a = val('pinA'), b = val('pinB');
-      if (!/^\d{4}$/.test(c) || !/^\d{4}$/.test(a)) return say('Fiecare cod are exact 4 cifre.', true);
-      if (a !== b) return say('Codurile noi nu sunt la fel.', true);
-      if (weak(a)) return say('Codul nou e prea ușor de ghicit. Alege altul.', true);
-      pin.busy = true; render();
-      const r = await L.change(c, a);
-      if (r.ok) { pin = fresh(); say('Gata: codul s-a schimbat. Cheia de recuperare rămâne aceeași.'); } else say(bad(r), true);
-      return;
-    }
-    if (id === 'pinOffGo') {
-      const c = val('pinC'); if (!/^\d{4}$/.test(c)) return say('Codul are exact 4 cifre.', true);
-      pin.busy = true; render();
-      const r = await L.disable(c);
-      if (r.ok) { pin = fresh(); say('Am scos codul. Datele rămân pe dispozitiv, necriptate.'); } else say(bad(r), true);
-      return;
-    }
-    if (id === 'pinRenewGo') {
-      const c = val('pinC'); if (!/^\d{4}$/.test(c)) return say('Codul are exact 4 cifre.', true);
-      pin.busy = true; render();
-      const r = await L.renew(c);
-      if (r.rec) { pin = Object.assign(fresh('rec'), { kind: 'renew', rec: r.rec, commit: r.commit }); render(); } else say(bad(r), true);
-    }
-  }
-  const focus = (id) => setTimeout(() => { const el = $('#' + id); if (el) el.focus(); }, 30);
-
-  /* ---------- copia de siguranță ---------- */
-  function summary(d) {
-    const parts = [];
-    if (d && typeof d.coin === 'string') parts.push('moneda ' + d.coin);
-    if (d && Array.isArray(d.favs) && d.favs.length) parts.push('monedele tale: ' + d.favs.slice(0, 8).join(', '));
-    const n = d && d.ov && typeof d.ov === 'object' ? Object.keys(d.ov).length : 0;
-    if (n) parts.push(n === 1 ? 'o valoare scrisă de mână' : CE.nDe(n, 'valori scrise de mână'));
-    return parts.join('; ');
-  }
-  function backupHtml() {
-    const on = !!(L && L.enabled()), last = S.prefs.lastBackup;
-    let h = '<div class="sec" id="secBackup"><h2>Copie de siguranță</h2><p>Datele aplicației stau doar pe acest dispozitiv. Dacă pierzi telefonul sau ștergi aplicația, se pierd și ele. O copie e un fișier pe care îl păstrezi tu (de exemplu în Fișiere, pe calculator sau pe un stick) și din care refaci totul, pe orice dispozitiv.</p>';
-    h += '<p class="small">' + esc(last ? 'Ultima copie: ' + fmtDate(last, false) + (Date.now() - last > 30 * 864e5 ? '. A trecut peste o lună: fă una nouă.' : '.') : 'Nu ai făcut încă o copie.') + '</p>';
-    h += '<p class="small mute">' + esc(on ? 'Copia e criptată și se deschide doar cu cheia de recuperare (cea de pe hârtie).' : 'Copia nu e criptată: cine o deschide vede ce ai salvat în aplicație (aplicația nu ține nume, conturi sau chei). Pune un cod PIN ca să fie criptată.') + '</p>';
-    if (bk.pend && bk.pend.enc && !bk.data) {
-      h += '<div class="confirm"><p>' + esc('Copia' + (bk.pend.made ? ' din ' + fmtDate(bk.pend.made, false) : '') + ' e criptată. Scrie cheia ei de recuperare (cea de pe hârtie, din momentul în care ai făcut copia):') + '</p>' +
-        '<label class="fld1">Cheia de recuperare<input id="bkKey" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace"></label>' +
-        msgP(bk.busy ? 'Verific…' : bk.msg, bk.err) + '<div class="btns">' + btn('bkOpen', 'Deschide copia', 0, bk.busy ? ' disabled' : '') + btn('bkCancel', 'Renunță', 1) + '</div></div>';
-      return h + '</div>';
-    }
-    if (bk.data) {
-      const sm = summary(bk.data);
-      h += '<div class="confirm"><p><b>Restaurezi copia' + esc(bk.pend && bk.pend.made ? ' din ' + fmtDate(bk.pend.made, false) : '') + '?</b> ' + esc((sm ? 'Conține: ' + sm + '. ' : '') + 'Datele de acum de pe acest dispozitiv sunt înlocuite cu cele din copie' + (on ? ' (și rămân criptate cu codul PIN de aici)' : '') + '.') + '</p>' +
-        '<div class="btns">' + btn('bkYes', 'Da, restaurează') + btn('bkCancel', 'Renunță', 1) + '</div></div>';
-      return h + '</div>';
-    }
-    h += '<div class="btns">' + btn('bkSave', 'Salvează o copie') + '<label class="btn ghost filebtn">Restaurează din copie<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label></div>';
-    return h + msgP(bk.msg, bk.err) + '</div>';
-  }
-  function fileName() { const d = new Date(); return 'analizor-copie-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json'; }
-  function download(blob, name) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name; a.rel = 'noopener';
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  }
-  /* în Claude, fișierele se dau doar prin platformă (capabilitatea „downloads”); întâi cere voie */
-  async function saveInClaude(name, txt) {
-    let dl = null;
-    try { dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
-    if (!dl) return 'Aici, în Claude, nu pot salva fișiere. Copia de siguranță merge în aplicația de pe telefon sau de pe laptop.';
-    try { await dl.save({ filename: name, data: txt }); return ''; } catch (e) {
-      const c = e && e.code;
-      return c === 'declined' ? 'Ai renunțat: copia nu a fost salvată.' : c === 'rate_limited' ? 'Așteaptă câteva secunde și încearcă din nou.' : c === 'host_unavailable' ? 'Aplicația Claude de aici nu poate salva fișiere: deschide pagina într-un browser sau pe calculator.' : 'Aici nu pot salva fișierul. Copia de siguranță merge în aplicația de pe telefon sau de pe laptop.';
-    }
-  }
-  async function saveBackup() {
-    let txt;
-    try { txt = await L.backupText(); } catch (e) { bk.msg = 'Nu am putut face copia: ' + (e && e.message ? e.message : 'eroare'); bk.err = true; render(); return; }
-    const name = fileName(), blob = new Blob([txt], { type: 'application/json' });
-    if (H.IN_CLAUDE) {
-      const err = await saveInClaude(name, txt);
-      if (err) { bk.msg = err; bk.err = true; render(); return; }
-      S.prefs.lastBackup = Date.now(); H.save();
-      bk.msg = 'Am făcut copia „' + name + '”.'; bk.err = false; render(); return;
-    }
-    let shared = false;
-    const phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-    if (phone && typeof File === 'function' && navigator.canShare) {
-      try {
-        const f = new File([blob], name, { type: 'application/json' });
-        if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); shared = true; }
-      } catch (e) {
-        if (e && e.name === 'AbortError') { bk.msg = 'Ai renunțat: copia nu a fost salvată.'; bk.err = true; render(); return; }
-      }
-    }
-    if (!shared) download(blob, name);
-    S.prefs.lastBackup = Date.now(); H.save();
-    bk.msg = 'Am făcut copia „' + name + '”. ' + (shared ? 'Păstreaz-o unde ai ales (de exemplu „Salvează în Fișiere”).' : 'O găsești în Descărcări; mut-o într-un loc sigur.');
-    bk.err = false; render();
-  }
-  function readFile(f) {
-    if (!f) return;
-    if (f.size > 5e6) { bk = { msg: 'Fișierul e prea mare pentru o copie a aplicației.', err: true, pend: null, data: null }; render(); return; }
-    const rd = new FileReader();
-    rd.onload = () => {
-      const p = L.parseBackup(String(rd.result || ''));
-      if (p.err) { bk = { msg: p.err, err: true, pend: null, data: null }; render(); return; }
-      bk = { msg: '', err: false, pend: p, data: p.enc ? null : p.data, busy: false };
-      render(); if (p.enc) focus('bkKey');
-    };
-    rd.onerror = () => { bk = { msg: 'Nu am putut citi fișierul.', err: true, pend: null, data: null }; render(); };
-    rd.readAsText(f);
-  }
-  async function openEnc() {
-    const k = val('bkKey');
-    if (L.normRec(k).length !== 16) { bk.msg = 'Cheia are 16 caractere (fără liniuțe). Verifică ce ai scris.'; bk.err = true; render(); return; }
-    bk.busy = true; bk.msg = ''; render();
-    const d = await L.openBackup(bk.pend.j, k);
-    bk.busy = false;
-    if (!d) { bk.msg = 'Cheia nu deschide această copie. Folosește cheia de recuperare valabilă când ai făcut copia.'; bk.err = true; render(); return; }
-    bk.data = d; bk.msg = ''; render();
-  }
-
-  /* ---------- valorile scrise de mână ---------- */
-  function ovHtml() {
-    const list = OV ? OV.list() : [];
-    let h = '<div class="sec" id="secOv"><h2>Valori schimbate de mână</h2><p>Aplicația calculează totul singură. Cifrele subliniate cu ✎ le poți schimba: atingi cifra și scrii valoarea ta. Valoarea ta rămâne până o readuci la automat (↺), iar lângă ea vezi mereu ce ar calcula aplicația acum.</p>';
-    if (!list.length) return h + '<p class="small mute">Nu ai nicio valoare schimbată de mână.</p></div>';
-    const f = (o, x) => (fin(x) ? (o.fmt ? o.fmt(x) : H.fmtExact(x)) : '—');
-    h += '<ul class="ovlist">' + list.map((o) => '<li><div><b>' + esc(o.label) + '</b><span class="small">' + esc('a ta: ' + f(o, o.v) + (fin(o.auto) ? ' · automat, când ai scris-o: ' + f(o, o.auto) : '')) + '</span></div><button type="button" class="ovr" data-ovreset="' + esc(o.key) + '" aria-label="' + esc('Revino la automat: ' + o.label) + '">↺</button></li>').join('') + '</ul>';
-    if (ask === 'ovAll') h += '<div class="confirm"><p>' + esc('Readuci la automat toate cele ' + list.length + ' valori? Se șterg doar valorile scrise de mână; planurile, monedele și setările rămân.') + '</p><div class="btns">' + btn('ovAllYes', 'Da, revino la automat') + btn('askNo', 'Renunță', 1) + '</div></div>';
-    else h += '<div class="btns">' + btn('ovAll', '↺ Revino la automat peste tot', 1) + '</div><p class="small mute">Șterge doar valorile scrise de mână. Planurile, monedele și setările tale rămân.</p>';
-    return h + '</div>';
-  }
-
-  /* ---------- sursele de date ---------- */
-  const SRC = [['binance', 'Binance: prețuri și lumânări'], ['binance-live', 'Binance: prețul live'], ['fng', 'Fear & Greed (alternative.me): sentimentul pieței'], ['coingecko', 'CoinGecko: date despre monede și piață']];
-  function srcHtml() {
-    let h = '<div class="sec" id="secSrc"><h2>Surse de date</h2>';
-    if (H.IN_CLAUDE) return h + '<p class="small">Aici, în Claude, pagina nu se poate lega la surse externe: datele vin din ce lipești sau scrii tu. În aplicație, vezi aici dacă fiecare sursă răspunde.</p></div>';
-    h += '<p class="small">Toate sunt publice și gratuite; aplicația nu folosește conturi sau chei. Dacă o sursă nu răspunde, aplicația merge mai departe fără ea și îți spune ce lipsește.</p><ul class="srcs">';
-    h += SRC.map(([id, name]) => {
-      const x = CE.health.get(id), ok = x && x.okAt >= x.failAt;
-      const ic = !x ? '<span class="ic q" role="img" aria-label="nefolosită">–</span>' : ok ? '<span class="ic y" role="img" aria-label="răspunde">✓</span>' : '<span class="ic n" role="img" aria-label="nu răspunde">✕</span>';
-      const txt = !x ? 'Nefolosită încă de la pornire.' : ok ? 'Răspunde. Ultima dată: ' + ago(x.okAt) + '.' : 'Nu răspunde (' + ago(x.failAt) + '): ' + x.err + '.' + (x.okAt ? ' A mers ultima dată ' + ago(x.okAt) + '.' : '');
-      return '<li>' + ic + '<div><div class="t">' + esc(name) + '</div><div class="v">' + esc(txt) + '</div></div></li>';
-    }).join('') + '</ul><div class="btns">' + btn('srcCheck', 'Verifică acum', 1) + '</div></div>';
-    return h;
-  }
-  async function checkSources() {
-    const b = $('#srcCheck'); if (b) { b.disabled = true; b.textContent = 'Verific…'; }
-    const tasks = [CE.BN ? CE.BN.ping() : null, CE.SRC ? CE.SRC.fng() : null, CE.SRC ? CE.SRC.cgGlobal() : null].filter(Boolean);
-    await Promise.allSettled(tasks);
-    render();
-  }
-
-  /* ---------- ce știe aplicația despre tine ---------- */
-  function privHtml() {
-    const on = !!(L && L.enabled()), gh = /\.github\.io$/i.test(location.hostname);
-    const li = [
-      'Nu are acces la contul tău Binance: nu cere parolă, cheie API sau cont. Ia doar prețurile publice, ca orice site de prețuri.',
-      'Nu îți cere și nu afișează numele tău, e-mailul sau numele conturilor. Orice nume de pe ecran îl scrii tu.',
-      'Nu cere niciodată fraze seed (cele 12–24 de cuvinte) sau chei private. Dacă cineva îți cere așa ceva „pentru aplicație”, e o înșelătorie.',
-      'Datele stau doar pe acest dispozitiv' + (on ? ', criptate cu codul tău PIN' : '') + '. Aplicația nu le trimite nicăieri.',
-      'Cererile către Binance și celelalte surse spun doar ce monedă cauți, nu cine ești.'
-    ];
-    if (gh) li.push('Adresa aplicației conține numele contului de GitHub pe care e publicată. Dacă nu vrei să apară, o poți muta pe un cont GitHub cu un nume neutru (aceleași fișiere, alt cont).');
-    return '<div class="sec" id="secPriv"><h2>Ce știe aplicația despre tine</h2><ul class="small">' + li.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
-  }
-
-  /* ---------- ștergerea ---------- */
-  function wipeHtml() {
-    let h = '<div class="sec" id="secWipe"><h2>Șterge tot</h2><p class="small">Șterge de pe acest dispozitiv tot ce a salvat aplicația: planurile, monedele, valorile tale, codul PIN și legătura pentru actualizări. Nu se poate anula; o copie de siguranță făcută înainte rămâne la tine.</p>';
-    if (ask === 'wipe') return h + '<div class="confirm"><p><b>Sigur ștergi tot?</b> Nu se poate anula.</p><div class="btns">' + '<button type="button" class="btn danger" id="wipeYes">Da, șterge tot</button>' + btn('askNo', 'Renunță', 1) + '</div></div></div>';
-    return h + '<div class="btns">' + btn('wipe', 'Șterge tot', 1) + '</div></div>';
-  }
-
-  function render() {
-    const box = $('#setari'); if (!box) return;
-    const ver = window.UPD ? window.UPD.verText(window.UPD.VERSION) : '';
-    box.innerHTML = '<div class="setgrid"><div>' + modeHtml() + pinHtml() + backupHtml() + '</div><div>' + ovHtml() + srcHtml() + privHtml() + wipeHtml() +
-      (ver ? '<p class="small mute">Versiunea programului: ' + esc(ver) + '.' + (H.IN_CLAUDE ? '' : ' Actualizările vin singure, când pui fișierele noi pe GitHub.') + '</p>' : '') + '</div></div>';
-  }
-
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('button'); if (!t || !t.closest('#setari')) return;
-    const id = t.id;
-    if (/^(pin|rec)/.test(id)) { pinAction(id); return; }
-    if (id === 'bkSave') { saveBackup(); return; }
-    if (id === 'bkOpen') { openEnc(); return; }
-    if (id === 'bkCancel') { bk = { msg: '', err: false, pend: null, data: null }; render(); return; }
-    if (id === 'bkYes') { const d = bk.data; bk = { msg: 'Restaurez…', err: false, pend: null, data: null }; render(); L.restore(d); return; }
-    if (id === 'srcCheck') { checkSources(); return; }
-    if (id === 'ovAll') { ask = 'ovAll'; render(); return; }
-    if (id === 'ovAllYes') { ask = null; OV.resetAll(); return; }
-    if (id === 'wipe') { ask = 'wipe'; render(); return; }
-    if (id === 'wipeYes') { L.wipeAll(); return; }
-    if (id === 'askNo') { ask = null; render(); }
-  });
-  document.addEventListener('change', (e) => {
-    if (e.target.id === 'bkFile') { readFile(e.target.files && e.target.files[0]); e.target.value = ''; }
-    if (e.target.id === 'autoLock' && L) { L.setAuto(e.target.value); pin.msg = 'Am salvat.'; pin.err = false; render(); }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || !e.target || !e.target.closest || !e.target.closest('#setari')) return;
-    const id = e.target.id;
-    const go = id === 'pinB' ? (pin.step === 'change' ? 'pinChangeGo' : 'pinSetGo') : id === 'pinC' ? (pin.step === 'off' ? 'pinOffGo' : pin.step === 'renew' ? 'pinRenewGo' : null) : id === 'recChk' ? 'recCheckGo' : id === 'bkKey' ? 'bkOpen' : null;
-    if (go) { e.preventDefault(); if (go === 'bkOpen') openEnc(); else pinAction(go); }
-  });
-  document.addEventListener('ov-change', () => { if (isOpen()) render(); });
-  document.addEventListener('mode-change', () => { if (isOpen()) render(); });
-
-  window.SETUI = { render, isOpen };
 })();
 
 /* app2.js — afișarea rezultatelor, grafice, backtest, risc, lecții */
@@ -5279,20 +4297,6 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   /* ---------- prețul live (în aplicație) ---------- */
   const ago = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return s < 3 ? 'acum' : s < 60 ? 'acum ' + s + ' s' : s < 3600 ? 'acum ' + Math.round(s / 60) + ' min' : 'acum ' + CE.nDe(Math.round(s / 3600), 'ore'); };
   const fmtPx = (x, info) => (fin(x) ? (info && info.tick ? fmtNum(x, info.tickDec) : fmtPrice(x)) : '—');
-  const TF_WORD = { '15m': '15 minute', '1h': 'o oră', '4h': '4 ore', '12h': '12 ore', '1d': 'o zi', '3d': '3 zile', '1w': 'o săptămână', '1M': 'o lună' };
-  /* când se reface singură analiza: la închiderea următoarei lumânări, spus în ora ta */
-  function nextUpd(tf, now) {
-    const ms = { '15m': 9e5, '1h': 36e5, '4h': 144e5, '12h': 432e5, '1d': 864e5 }[tf];
-    let t = null;
-    if (ms) t = Math.ceil((now + 1000) / ms) * ms;
-    else if (tf === '1w') { const d = new Date(now), day = (d.getUTCDay() + 6) % 7; t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day + 7); }
-    else if (tf === '1M') { const d = new Date(now); t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); }
-    if (!t) return '';
-    const d = new Date(t), dn = new Date(now), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    const sameDay = (x, y) => x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
-    const tom = new Date(now + 864e5), day = sameDay(d, dn) ? 'azi' : sameDay(d, tom) ? 'mâine' : fmtDate(t, false);
-    return 'Următoarea actualizare automată: ' + day + ' la ' + hm + ' (ora ta).';
-  }
   const last = {};
   const put = (id, html) => { if (last[id] === html) return; const el = $('#' + id); if (!el) return; el.innerHTML = html; last[id] = html; };
   function renderLive() {
@@ -5311,23 +4315,21 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (dot) dot.className = 'dot ' + (now - a.at < 15000 ? 'on' : 'off');
     const vp = document.querySelector('#verdict .vprice'); // prețul mare din antet devine și el live
     if (vp) { const txt = fp(a.last); if (vp.textContent !== txt) vp.textContent = txt; vp.title = 'preț live'; }
-    put('lvMain', '<b>' + esc(pairOf(S.auto.symbol)) + ' ' + esc(fp(a.last)) + '</b> <span class="lmute">· ' + esc(ago(now - a.at)) + (S.liveVia === 'rest' ? ' (actualizat la 5 s)' : ', live') + '</span>');
+    put('lvMain', '<b>' + esc(pairOf(S.auto.symbol)) + ' ' + esc(fp(a.last)) + '</b> <span class="lmute">· cumperi la ' + esc(fp(a.ask)) + ' · vinzi la ' + esc(fp(a.bid)) + ' · ' + esc(ago(now - a.at)) + (S.liveVia === 'rest' ? ' (la 5 s)' : ', live') + '</span>');
     let tr = '', warn = '';
     if (t && t.info && t.sym !== S.auto.symbol) {
       const b = S.live[t.sym];
       if (b && fin(b.last)) {
-        const book = b.ask > 0 && b.bid > 0 && b.ask >= b.bid, mid = book ? (b.ask + b.bid) / 2 : null, sp = book ? (b.ask - b.bid) / mid * 100 : null;
-        // pe perechile cu puține tranzacții, ultima tranzacție poate fi veche: dacă e în afara prețurilor de acum, arăt prețul de acum
-        const stale = book && (b.last > b.ask * 1.0005 || b.last < b.bid * 0.9995);
-        tr = 'Perechea ta: <b>' + esc(pairOf(t.sym)) + ' ' + esc(fmtPx(stale ? mid : b.last, t.info)) + '</b>' + (stale ? ' <span class="lmute">· prețul de acum din cartea de ordine; ultima tranzacție a fost la ' + esc(fmtPx(b.last, t.info)) + '</span>' : '');
-        if (fin(sp) && sp > 0.3) warn = 'Pe ' + pairOf(t.sym) + ', între cel mai bun preț de cumpărare și cel de vânzare e acum o diferență de ' + fmtNum(sp, 2) + '%. Un ordin Market ar pierde din start o parte din ea: folosește ordine Limit.';
+        const sp = b.ask > 0 && b.bid > 0 ? (b.ask - b.bid) / ((b.ask + b.bid) / 2) * 100 : null;
+        tr = 'Perechea ta: <b>' + esc(pairOf(t.sym)) + ' ' + esc(fmtPx(b.last, t.info)) + '</b> <span class="lmute">· cumperi la ' + esc(fmtPx(b.ask, t.info)) + (fin(sp) ? ' · diferență cumpărare/vânzare ' + esc(fmtNum(sp, 2)) + '%' : '') + '</span>';
+        if (fin(sp) && sp > 0.3) warn = 'Pe ' + pairOf(t.sym) + ' diferența dintre cumpărare și vânzare e mare: folosește doar ordine Limit, nu Market.';
       } else tr = '<span class="lmute">Aștept prețul pe ' + esc(pairOf(t.sym)) + '…</span>';
     } else if (t && t.missing) warn = pairOf(t.sym) + ' nu există pe Binance Spot. Alege altă pereche în „Plan” → „Perechea pe care cumperi” (USDC sau EUR).';
     put('lvTrade', tr);
     const mv = a.last / R.livePrice - 1, sn = R.per[R.roles.setup], atrP = sn && fin(sn.snap.atr) ? sn.snap.atr / R.livePrice : null;
-    put('lvAn', '<span class="lmute">Analiza e făcută la ' + esc(fp(R.livePrice)) + ', ' + esc(ago(now - R.liveAt)) + '; de atunci ' + esc(fmtPct(mv * 100, 2)) + '. ' + esc(nextUpd(R.roles.setup, now)) + '</span>');
+    put('lvAn', '<span class="lmute">Analiza e făcută la ' + esc(fp(R.livePrice)) + ', ' + esc(ago(now - R.liveAt)) + '; de atunci ' + esc(fmtPct(mv * 100, 2)) + '. Se reface singură la închiderea fiecărei lumânări de ' + esc(R.roles.setup || '') + '.</span>');
     const big = fin(atrP) && Math.abs(mv) >= 0.5 * atrP;
-    put('lvAct', (warn ? '<p class="lwarn">' + esc(warn) + '</p>' : '') + (big ? '<p class="lwarn">Prețul s-a mișcat mult de la analiză (cel puțin jumătate din mișcarea lui obișnuită pe ' + esc(TF_WORD[R.roles.setup] || R.roles.setup) + '). <button class="btn" id="liveRefresh">Actualizează analiza</button></p>' : ''));
+    put('lvAct', (warn ? '<p class="lwarn">' + esc(warn) + '</p>' : '') + (big ? '<p class="lwarn">Prețul s-a mișcat mult de la analiză (cel puțin jumătate din mișcarea obișnuită a unei lumânări de ' + esc(R.roles.setup) + '). <button class="btn" id="liveRefresh">Actualizează analiza</button></p>' : ''));
     renderTrade();
   }
   /* planul pe perechea ta: prețuri rotunjite la pasul Binance, cantitate la pasul de cantitate, verificarea minimului */
@@ -5395,7 +4397,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (!S.analog) return '';
     const a = S.analog, t = CE.analogText(a, a.coins > 1 ? '' : S.report ? S.report.baseCoin : '');
     if (!t) return '';
-    let h = '<div class="sec xp"><h2>Ce s-a întâmplat istoric în situații ca acum</h2><div class="card"><h3>' + esc(t.title) + '</h3>' + t.lines.map((x) => '<p>' + esc(x) + '</p>').join('');
+    let h = '<div class="sec"><h2>Ce s-a întâmplat istoric în situații ca acum</h2><div class="card"><h3>' + esc(t.title) + '</h3>' + t.lines.map((x) => '<p>' + esc(x) + '</p>').join('');
     if (t.verdict) h += '<p><b>' + esc(t.verdict) + '</b></p>';
     h += '<p class="small mute">' + esc(t.note) + ' Istoric analizat: ' + (a.coins > 1 ? CE.nDe(a.coins, 'monede') + ', zilnic (din testul pe mai multe monede)' : esc(S.report.baseCoin) + ', zilnic, ' + CE.nDe(a.days || 0, 'zile')) + '.</p>' + more('verificare', 'Cum citești aceste procente') + '</div></div>';
     return h;
@@ -5461,15 +4463,14 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     return '<div class="sec"><h2>Graficul, cu ce a găsit programul</h2><div class="chips" id="chartChips">' + tfs.map((tf) => '<button data-ctf="' + esc(tf) + '" aria-pressed="' + (tf === S.chartTf) + '">' + esc(tf) + '</button>').join('') + '</div>' +
       '<div class="fig" id="chartFig"><svg id="chartSvg" role="img" aria-label="Grafic cu lumânări"></svg></div>' +
       '<div class="legend"><span><i style="background:#d9a31a"></i>MA(7)</span><span><i style="background:#c2508f"></i>MA(25)</span><span><i style="background:#7b61c4"></i>MA(99)</span><span><i style="background:var(--up)"></i>suport (S), ținte (T1, T2)</span><span><i style="background:var(--dn)"></i>rezistență (R), stop-loss (SL)</span></div>' +
-      '<p class="small mute">Stop-ul și țintele apar pe intervalul de intrare (' + esc(R.roles.setup ? tfName(R.roles.setup) : '') + ').</p></div>';
+      '<p class="small mute">Stop-ul și țintele apar pe intervalul de intrare (' + esc(R.roles.setup || '') + ').</p></div>';
   }
-  const TFS = { '15m': '15 min', '1h': '1 oră', '4h': '4 ore', '12h': '12 ore', '1d': '1 zi', '3d': '3 zile', '1w': '1 săpt.', '1M': '1 lună' }; // scurt, pentru tabele
   function secLevels(R) {
     const fp = (v) => fmtPrice(v, R.livePrice);
     let h = '<div class="sec"><h2>Niveluri cheie</h2>';
     if (R.levels) {
       const rs = R.levels.resistances.slice(0, 4).reverse(), ss = R.levels.supports.slice(0, 4);
-      const row = (l, k) => '<tr><td class="n">' + esc(fp(l.level)) + '</td><td>' + (k === 'r' ? 'rezistență' : 'suport') + '</td><td class="n">' + esc(fmtPct((l.level / R.livePrice - 1) * 100, 1)) + '</td><td>' + esc(l.cls) + '</td><td class="n">' + l.touches + '</td><td>' + esc(l.tfs.map((t) => TFS[t] || t).join(', ')) + '</td></tr>';
+      const row = (l, k) => '<tr><td class="n">' + esc(fp(l.level)) + '</td><td>' + (k === 'r' ? 'rezistență' : 'suport') + '</td><td class="n">' + esc(fmtPct((l.level / R.livePrice - 1) * 100, 1)) + '</td><td>' + esc(l.cls) + '</td><td class="n">' + l.touches + '</td><td>' + esc(l.tfs.join(', ')) + '</td></tr>';
       h += '<div class="scroll"><table><thead><tr><th class="n">Preț</th><th>Tip</th><th class="n">Distanță</th><th>Forță</th><th class="n">Atingeri</th><th>Din</th></tr></thead><tbody>' + rs.map((l) => row(l, 'r')).join('') +
         '<tr><td class="n"><b>' + esc(fp(R.livePrice)) + '</b></td><td colspan="5"><b>prețul acum</b></td></tr>' + ss.map((l) => row(l, 's')).join('') + '</tbody></table></div>';
       if (fin(R.levels.hi52)) h += '<p class="small mute">Pe ultimul an: maxim ' + esc(fp(R.levels.hi52)) + ' (' + esc(fmtPct((R.levels.hi52 / R.livePrice - 1) * 100, 1)) + '), minim ' + esc(fp(R.levels.lo52)) + ' (' + esc(fmtPct((R.levels.lo52 / R.livePrice - 1) * 100, 1)) + ').</p>';
@@ -5488,7 +4489,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   function secDetails(R) {
     const tfs = R.avail.filter((tf) => R.per[tf]).sort((a, b) => tfMs(a) - tfMs(b));
     if (!tfs.length) return '';
-    let h = '<div class="sec xp"><h2>Fiecare interval, explicat</h2><p class="mute">Scorul de trend (de la −100 la +100) adună până la 6 componente, fiecare între −1 și +1, cu ponderile scrise lângă ele. Bara arată în ce parte a tras fiecare.' + (R.source === 'klines' ? ' Valorile sunt la închiderea ultimei lumânări; Binance arată valorile lumânării în curs, deci pot diferi puțin.' : '') + '</p>';
+    let h = '<div class="sec"><h2>Fiecare interval, explicat</h2><p class="mute">Scorul de trend (de la −100 la +100) adună până la 6 componente, fiecare între −1 și +1, cu ponderile scrise lângă ele. Bara arată în ce parte a tras fiecare.' + (R.source === 'klines' ? ' Valorile sunt la închiderea ultimei lumânări; Binance arată valorile lumânării în curs, deci pot diferi puțin.' : '') + '</p>';
     for (const tf of tfs) {
       const p = R.per[tf];
       h += '<details class="tfacc"' + (tf === R.roles.setup || (!R.roles.setup && tf === R.roles.filter) ? ' open' : '') + '><summary><b>' + esc(tf) + ' · ' + esc(p.horizon.name) + '</b><span class="pill ' + toneCls(p.trend.cls) + '-bg">' + esc(p.trend.label) + ' ' + esc(sc(p.trend.score)) + '</span>' + (p.info && p.info.lastClose ? '<span class="small mute">ultima închisă: ' + esc(fmtDate(p.info.lastClose)) + '</span>' : '') + '</summary><div>';
@@ -5507,17 +4508,17 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (fin(f.vol24)) items.push({ key: 'vol24', name: 'Volum 24h', value: fmtCompact(f.vol24) + ' ' + q, tone: f.vol24 < 1e6 ? 'warn' : 'neu',
       text: (f.vol24 < 1e6 ? 'Lichiditate scăzută: ordinele mari mișcă prețul, iar graficul e mai „zgomotos”.' : f.vol24 < 1e7 ? 'Lichiditate moderată.' : 'Lichiditate bună.') + (fin(f.relVol) ? ' Față de media ultimelor 7 zile, volumul e de ' + fmtNum(f.relVol, 2) + ' ori ' + (f.relVol >= 1.5 ? '(interes crescut).' : f.relVol <= 0.6 ? '(interes scăzut).' : '(normal).') : '') });
     const all = items.concat(R.extra.items);
-    let h = '<div class="sec xp"><h2>Fluxul banilor și datele din aplicație</h2>';
+    let h = '<div class="sec"><h2>Fluxul banilor și datele din aplicație</h2>';
     if (!all.length) return h + '<p class="mute">Adaugă datele din tab-urile Data și Order Book (formularul „Date din aplicația Binance”, sus) ca să le interpretez.</p>' + more('moneyflow', 'Ce arată Money Flow') + '</div>';
     return h + '<div class="items">' + all.map(itemRow).join('') + '</div><p class="small mute">Datele acestea contează puțin în scor (5%): se schimbă repede și pot fi manipulate. Folosește-le ca indicii, nu ca semnal.</p></div>';
   }
   function secBacktest(R) {
-    let h = '<div class="sec xp"><h2>Cum ar fi mers regula în trecut</h2>';
+    let h = '<div class="sec"><h2>Cum ar fi mers regula în trecut</h2>';
     if (R.source !== 'klines') return h + '<p class="mute">Testul pe istoric are nevoie de lumânări (modul „Date complete”). Cu valori introduse manual nu se poate face.</p>' + more('metoda', 'Ce e un backtest') + '</div>';
     const s = R.roles.setup, f = R.roles.filter;
     h += '<p>Programul aplică aceeași regulă de cumpărare pe fiecare lumânare din trecut, folosind doar ce se știa în acel moment, cu comision 0,1% pe fiecare parte și alunecare de preț 0,05%. Compară trei variante: A = regula de bază cu țintă fixă la 2 × riscul; B = A plus filtrul pieței (nu cumpără altcoin-uri când Bitcoin e în trend descendent); C = B plus ieșirea în două părți (jumătate la ținta 1, restul cu stop care urmărește prețul).</p>';
     if (!s || !f) return h + '<p class="mute">Am nevoie de intervalele ' + esc(R.roles.wanted.setup) + ' și ' + esc(R.roles.wanted.filter) + '.</p></div>';
-    return h + '<div class="btns"><button class="btn" id="runBt" style="background:var(--ink);color:var(--bg)">Testează regula: intrare pe ' + esc(tfName(s)) + ', filtru pe ' + esc(tfName(f)) + '</button></div><div id="btOut"></div>' + more('verificare', 'Cum știi dacă o regulă chiar funcționează') + '</div>';
+    return h + '<div class="btns"><button class="btn" id="runBt" style="background:var(--ink);color:var(--bg)">Testează regula: ' + esc(s) + ' cu filtru ' + esc(f) + '</button></div><div id="btOut"></div>' + more('verificare', 'Cum știi dacă o regulă chiar funcționează') + '</div>';
   }
   function secWarnings(R) {
     if (!R.warnings.length) return '';
@@ -5533,8 +4534,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     if (!R) { box.innerHTML = '<div class="sec"><h2>Cum începi</h2><p>Alege un mod de date în zona verde. Dacă e prima dată, citește întâi lecția „Ce poate și ce nu poate face analiza”.</p>' + more('adevar', 'Deschide lecția') + '</div>'; return; }
     S.analog = R.source === 'klines' && S.tfs && S.tfs['1d'] ? CE.analog([{ T: S.tfs['1d'], name: R.baseCoin }], [7, 30]) : null;
     if (S.multi && S.multi.daily && S.multi.daily[0] && S.multi.daily[0].name === R.baseCoin) S.analog = CE.analog(S.multi.daily, [7, 30]) || S.analog;
-    box.innerHTML = [secScenario(R), secMarket(R), secAnalog(), '<div class="grid2"><div>' + secEntry(R) + '</div><div>' + secExit(R) + secPlan(R) + '</div></div>', secChart(R), secLevels(R), secDetails(R), secFlow(R), secBacktest(R), secWarnings(R),
-      '<p class="small mute simple-only">Vezi doar ce contează pentru decizie. Fiecare interval explicat, fluxul banilor, situațiile asemănătoare din trecut și testul regulii sunt în <button type="button" class="linkbtn" data-uimode="expert">modul expert</button>.</p>'].join('');
+    box.innerHTML = [secScenario(R), secMarket(R), secAnalog(), '<div class="grid2"><div>' + secEntry(R) + '</div><div>' + secExit(R) + secPlan(R) + '</div></div>', secChart(R), secLevels(R), secDetails(R), secFlow(R), secBacktest(R), secWarnings(R)].join('');
     const fig = $('#chartFig');
     if (fig && 'ResizeObserver' in window) { chartRO = new ResizeObserver(() => drawChart()); chartRO.observe(fig); } else drawChart();
     if (S.bt) renderBt(); // afișează și testul pe 12 monede, dacă există
@@ -5860,36 +4860,15 @@ html.locking body>*:not(#lockScr){visibility:hidden}
   });
 
   /* ---------- navigare: tab-uri, lecții, grafic ---------- */
-  const VIEWS = ['plan', 'analiza', 'risc', 'invata', 'setari'];
-  const MORE = ['setari']; // pe telefon, în „Mai mult”
-  let curView = null;
+  const VIEWS = ['plan', 'analiza', 'risc', 'invata'];
   function showView(v) {
     if (v === 'acumulare') v = 'plan'; // adresa veche a tab-ului
     if (!VIEWS.includes(v)) v = H.IN_CLAUDE ? 'analiza' : 'plan'; // în aplicație pornești din planul tău
-    const changed = curView !== null && curView !== v;
-    curView = v;
-    document.body.dataset.view = v;
-    for (const k of VIEWS) { $('#v-' + k).hidden = k !== v; const t = $('#t-' + k); if (t) t.setAttribute('aria-selected', String(k === v)); }
-    const more = $('#t-more'); if (more) more.classList.toggle('on', MORE.includes(v));
-    closeMore();
+    for (const k of VIEWS) { $('#v-' + k).hidden = k !== v; $('#t-' + k).setAttribute('aria-selected', String(k === v)); }
     $('#heroAnaliza').hidden = v !== 'analiza';
     if (v === 'analiza') { if (S.tfs) drawChart(); }
     if (v === 'plan' && window.ACCUI) window.ACCUI.render(true);
-    if (v === 'setari' && window.SETUI) window.SETUI.render();
-    if (changed && matchMedia('(max-width:760px)').matches) window.scrollTo(0, 0); // pe telefon, fila nouă începe de sus
   }
-  /* „Mai mult” (pe telefon): restul secțiunilor și scurtăturile */
-  function moreHtml() {
-    const L = window.LOCK, ex = S.prefs && S.prefs.mode === 'expert';
-    let h = '<div class="menu">' + MORE.map((k) => '<button type="button" data-v="' + k + '">' + ({ setari: 'Setări<small>Cod PIN, copie de siguranță, modul aplicației, sursele de date</small>' })[k] + '</button>').join('') + '</div>';
-    h += '<p class="small" style="margin:0">Cum arată aplicația</p><div class="seg" role="group" aria-label="Modul aplicației"><button type="button" data-uimode="simplu" aria-pressed="' + !ex + '">Simplu</button><button type="button" data-uimode="expert" aria-pressed="' + ex + '">Expert</button></div>';
-    if (L && L.enabled()) h += '<div class="btns"><button type="button" class="btn" id="lockNow">Blochează acum</button></div>';
-    return h;
-  }
-  function openMore() { const sh = $('#moreSheet'); if (!sh) return; $('#moreBody').innerHTML = moreHtml(); sh.hidden = false; $('#t-more').setAttribute('aria-expanded', 'true'); setTimeout(() => { const b = $('#moreClose'); if (b) b.focus(); }, 30); }
-  function closeMore() { const sh = $('#moreSheet'); if (!sh || sh.hidden) return; sh.hidden = true; const b = $('#t-more'); if (b) b.setAttribute('aria-expanded', 'false'); }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMore(); const o = $('#ovSheet'); if (o && !o.hidden) { o.hidden = true; o.innerHTML = ''; } } });
-  document.addEventListener('mode-change', () => { const sh = $('#moreSheet'); if (sh && !sh.hidden) $('#moreBody').innerHTML = moreHtml(); if (S.tfs) drawChart(); });
   function openLesson(id) {
     if (location.hash !== '#invata') location.hash = 'invata'; else showView('invata');
     const d = document.getElementById('l-' + id);
@@ -5900,11 +4879,7 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.lesson) { openLesson(t.dataset.lesson); return; }
-    if (t.dataset.v && t.closest('.tabs, #moreSheet, .golink')) { if (location.hash === '#' + t.dataset.v) showView(t.dataset.v); else location.hash = t.dataset.v; return; }
-    if (t.id === 't-more') { openMore(); return; }
-    if (t.id === 'moreClose') { closeMore(); return; }
-    if (t.dataset.uimode) { H.setMode(t.dataset.uimode); return; }
-    if (t.id === 'lockNow' && window.LOCK) { window.LOCK.lockNow(); return; }
+    if (t.dataset.v && t.closest('.tabs')) { if (location.hash === '#' + t.dataset.v) showView(t.dataset.v); else location.hash = t.dataset.v; return; }
     if (t.dataset.ctf) { S.chartTf = t.dataset.ctf; $$('#chartChips button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ctf === S.chartTf))); drawChart(); return; }
     if (t.id === 'runBt') { runBt(); return; }
     if (t.id === 'runMulti') { runMulti(); return; }
@@ -5923,10 +4898,9 @@ html.locking body>*:not(#lockScr){visibility:hidden}
     updateRisk,
     onSettings() { clearTimeout(setT); setT = setTimeout(() => { updateCalc(); updateRisk(); const keep = S.bt, keepM = S.multi; H.reanalyze(); if (keep) { S.bt = keep; S.multi = keepM; render(); } }, 400); }
   };
-  document.addEventListener('click', (e) => { const sh = $('#moreSheet'); if (sh && !sh.hidden && e.target === sh) closeMore(); });
   renderRisk();
   showView(location.hash.slice(1));
-  (H.start || H.boot)(); // întâi codul PIN, dacă există; apoi aplicația
+  H.boot();
 })();
 
 }
