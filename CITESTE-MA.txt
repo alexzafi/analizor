@@ -1,11 +1,29 @@
 ANALIZOR CRYPTO — aplicația ta, independentă de Claude
 =====================================================
 
-Ce face: scrii moneda (ex. BTC, PYTH), apeși „Analizează”, iar aplicația ia singură
-de la Binance prețul, lumânările (1h, 4h, 1 zi, 1 săptămână), cartea de ordine și
-datele de futures, apoi îți arată trendul, regula de cumpărare/ieșire, planul cu
-stop și ținte și testul pe istoric — fiecare cu explicația lui.
+Ce face: în fila „Plan” scrii câți bani investești, cât timp ții moneda și la ce
+preț crezi că ajunge, alegi moneda, iar aplicația ia singură de la Binance prețul
+și istoricul (lumânările de 1 oră, 4 ore, 1 zi, 1 săptămână, 1 lună) și îți spune
+ce e cel mai bine de făcut acum: ordinele limită, șansele lor, cum vinzi spre
+țintă — fiecare cifră cu explicația ei. Orice cifră subliniată cu ✎ o poți schimba
+de mână; ↺ o readuce la valoarea calculată.
 Nu are nevoie de cont Binance și nici de chei API (datele sunt publice).
+
+CE GĂSEȘTI ÎN APLICAȚIE (jos: Azi, Plan, Analiză, Portofoliu; restul în „Mai mult”)
+- Azi: ce ai de făcut săptămâna asta, lista ta de monede (până la 20) și
+  verificarea automată înainte de o cumpărare („8 din 10 verzi”).
+- Portofoliu: până la 10 adrese publice (Bitcoin, Ethereum și rețelele EVM,
+  Solana, Tron, XRP, Cardano, TON, Dogecoin, Litecoin, Bittensor) plus ce ai pe
+  burse, scris de tine. Adresele apar ascunse (•••• 9f2c). Totalul în USD, EUR
+  sau lei, față de ieri; alocare, rebalansare, test de stres.
+- Jurnal: cumpărări, vânzări, schimburi; prețul mediu și impozitul estimat pe an
+  (16% din 2026, scutirea 200/600 lei, termenul 25 mai). E orientativ.
+- Cicluri: halvingul (din înălțimea blocului), faza pieței, ciclurile trecute,
+  planul tău pe ani (până la 30 de ani), deblocările de monede.
+- Memecoin: reguli de mărime, sezonul, clasamentul de pe Binance, fișa fiecărei
+  monede și verificarea contractului.
+- Compară: 2–3 monede una lângă alta.
+- Risc, Învață (35 de lecții, cu desene și întrebări), Setări.
 
 INSTALARE PE IPHONE (o singură dată, gratuit, cu GitHub Pages)
 1. Dezarhivează acest ZIP în aplicația Fișiere (atinge arhiva).
@@ -24,6 +42,16 @@ ACTUALIZARE: încarci din nou toate fișierele în același loc („Add file” 
 „Upload files”). Telefonul se actualizează singur la următoarea deschidere cu
 internet, iar laptopul la fel, dacă l-ai legat de adresa ta (bara verde
 „Actualizare automată” din programul de Windows).
+
+DATELE TALE: stau doar pe telefon sau pe laptop; aplicația nu le trimite nicăieri.
+În „Setări” (pe telefon: „Mai mult” → „Setări”):
+- Cod PIN de 4 cifre: aplicația se deschide doar cu el, iar datele sunt criptate.
+  Primești o cheie de recuperare (de forma K7QD-M2XP-…): scrie-o pe hârtie.
+- Copie de siguranță: un fișier „analizor-copie-AAAA-LL-ZZ.json” pe care îl
+  păstrezi tu. Cu cod PIN, copia se deschide doar cu cheia de recuperare.
+Aplicația nu cere niciodată parola Binance, chei API, fraze seed sau chei private,
+nu se leagă de contul tău și nu afișează numele tău sau al conturilor: etichetele
+portofelelor le scrii tu.
 
 Important: programul aplică reguli fixe pe date. Nu poate ști sigur ce urmează și
 nu e sfat financiar. Riscă puțin pe fiecare tranzacție și folosește mereu stop-loss.
